@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tags on Blog DevOps/SRE</title>
+		<link>https://wbsilva.github.io/devops-sre-blog/tags/</link>
+		<description>Recent content in Tags on Blog DevOps/SRE</description>
+		<generator>Hugo</generator>
+		<language>pt-br</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 15 Jan 2025 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://wbsilva.github.io/devops-sre-blog/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Confiabilidade</title>
+				<link>https://wbsilva.github.io/devops-sre-blog/tags/confiabilidade/</link>
+				<pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
+				<guid>https://wbsilva.github.io/devops-sre-blog/tags/confiabilidade/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Fundamentos</title>
+				<link>https://wbsilva.github.io/devops-sre-blog/tags/fundamentos/</link>
+				<pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
+				<guid>https://wbsilva.github.io/devops-sre-blog/tags/fundamentos/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>SRE</title>
+				<link>https://wbsilva.github.io/devops-sre-blog/tags/sre/</link>
+				<pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
+				<guid>https://wbsilva.github.io/devops-sre-blog/tags/sre/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>

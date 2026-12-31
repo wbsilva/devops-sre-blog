@@ -1,0 +1,23 @@
+baseURL = "https://wbsilva.github.io/devops-sre-blog/"
+title = "Blog DevOps/SRE"
+locale = "pt-br"
+theme = "ananke"
+
+[params]
+  author = "Willian Silva"
+  description = "Dicas de DevOps, SRE, Kubernetes, Docker, Terraform e automação"
+  images = ["/images/banner.jpg"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 6
+    ordered = false
+
+[outputs]
+  home = ["HTML"]
+  page = ["HTML"]
+  section = ["HTML", "RSS"]
