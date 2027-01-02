@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="identGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="policyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f3e5f5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e1bee7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="conflictGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fff3e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffe0b2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="auditGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8e6c9;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="600" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">DevSecOps para AI Agents 2027: Identity + Policy + Conflict + Audit</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">"An agent's actions shouldn't be indistinguishable from its creator's" — Digital IT News 2027</text>
+  
+  <!-- FOUR PILLARS -->
+  <text x="450" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Quatro Pilares da Governança de Agents</text>
+  
+  <!-- IDENTITY -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="105" width="210" height="180" rx="12" fill="url(#identGrad)" stroke="#1565c0" stroke-width="2"/>
+    <text x="135" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1565c0">🆔 IDENTITY</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="10" fill="#0d3a8a">
+    <text x="40" y="155">• SPIFFE/SPIRE Workload Identity</text>
+    <text x="40" y="170">• AgentIdentity CRD</text>
+    <text x="40" y="185">• cert-manager 24h rotation</text>
+    <text x="40" y="200">• OIDC + mTLS (ISTIO)</text>
+    <text x="40" y="215">• Named Owner + Slack</text>
+    <text x="40" y="230">• Lifecycle: create→rotate→revoke</text>
+    <text x="40" y="245">• ❌ No borrowed credentials</text>
+  </g>
+  
+  <!-- POLICY -->
+  <g filter="url(#shadow)">
+    <rect x="255" y="105" width="210" height="180" rx="12" fill="url(#policyGrad)" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="360" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#6a1b9a">🛡️ POLICY-AS-CODE</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="10" fill="#4a107a">
+    <text x="265" y="155">• OPA/Gatekeeper Admission</text>
+    <text x="265" y="170">• Kyverno Validating/Mutating</text>
+    <text x="265" y="185">• CEL (K8s 1.30+ Native)</text>
+    <text x="265" y="200">• Risk Tier Engine</text>
+    <text x="265" y="215">  (Low/Med/High/Critical)</text>
+    <text x="265" y="230">• Approval Gates</text>
+    <text x="265" y="245">  auto/approval/2-person</text>
+  </g>
+  
+  <!-- CONFLICT -->
+  <g filter="url(#shadow)">
+    <rect x="480" y="105" width="210" height="180" rx="12" fill="url(#conflictGrad)" stroke="#ef6c00" stroke-width="2"/>
+    <text x="585" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#ef6c00">⚔️ CONFLICT RESOLUTION</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="10" fill="#6a3a00">
+    <text x="490" y="155">• Shared Service Health View</text>
+    <text x="490" y="170">• Live Dependency Map (eBPF)</text>
+    <text x="490" y="185">• Change Log Integration</text>
+    <text x="490" y="200">• Priority Rules</text>
+    <text x="490" y="215">  reliability > cost > perf</text>
+    <text x="490" y="230">• Agent-to-Agent Protocol</text>
+    <text x="490" y="245">• Custom Controller</text>
+  </g>
+  
+  <!-- AUDIT -->
+  <g filter="url(#shadow)">
+    <rect x="705" y="105" width="165" height="180" rx="12" fill="url(#auditGrad)" stroke="#2e7d32" stroke-width="2"/>
+    <text x="787" y="130" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2e7d32">📋 AUDIT</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="10" fill="#1a5a1a">
+    <text x="715" y="155">• Immutable System-of-Record</text>
+    <text x="715" y="170">• Decision Log</text>
+    <text x="715" y="185">  what/why/confidence/alt</text>
+    <text x="715" y="200">• Rollback Verification</text>
+    <text x="715" y="215">  (pre-action)</text>
+    <text x="715" y="230">• Approval Trail</text>
+    <text x="715" y="245">• Compliance Reports</text>
+  </g>
+  
+  <!-- FLOW -->
+  <path d="M 240 195 Q 255 195 255 195" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowFlow)"/>
+  <path d="M 465 195 Q 480 195 480 195" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowFlow)"/>
+  <path d="M 690 195 Q 705 195 705 195" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowFlow)"/>
+  
+  <!-- JOB PERMISSIONS TABLE -->
+  <text x="450" y="315" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Permissões Por Job (Exemplo: sre-agent-payment-prod)</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="330" width="840" height="180" rx="12" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+    <text x="450" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1a1a2e">AgentPermissions CRD</text>
+  </g>
+  
+  <g font-family="monospace, monospace" font-size="10" fill="#333">
+    <text x="50" y="385">┌──────────────────┬──────────────┬─────────────┬──────────┬────────────┬─────────────┐</text>
+    <text x="50" y="403">│ Job              │ Resources    │ Namespaces  │ Risk     │ Approval   │ Constraints │</text>
+    <text x="50" y="421">├──────────────────┼──────────────┼─────────────┼──────────┼────────────┼─────────────┤</text>
+    <text x="50" y="439">│ resize-hpa       │ HPA patch    │ payment-*   │ low      │ auto       │ 3-50 replicas│</text>
+    <text x="50" y="457">│ restart-pod      │ pods delete  │ payment-prod│ low      │ auto       │ !db, !stateful│</text>
+    <text x="50" y="475">│ config-patch     │ cm/secret    │ payment-prod│ medium   │ approval   │ no secrets  │</text>
+    <text x="50" y="493">│ drain-node       │ nodes patch  │ *           │ high     │ 2-person   │ excl critical│</text>
+    <text x="50" y="511">└──────────────────┴──────────────┴─────────────┴──────────┴────────────┴─────────────┘</text>
+  </g>
+  
+  <!-- POLICY STACK -->
+  <text x="450" y="540" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Policy-as-Code Stack 2027</text>
+  
+  <g font-family="system-ui, sans-serif" font-size="11">
+    <text x="150" y="570" text-anchor="middle" fill="#1565c0" font-weight="700">OPA/Gatekeeper</text>
+    <text x="150" y="585" text-anchor="middle" fill="#1565c0" font-size="10">Admission Control (real-time)</text>
+    
+    <text x="330" y="570" text-anchor="middle" fill="#6a1b9a" font-weight="700">Kyverno</text>
+    <text x="330" y="585" text-anchor="middle" fill="#6a1b9a" font-size="10">Validating/Mutating (declarative)</text>
+    
+    <text x="510" y="570" text-anchor="middle" fill="#ef6c00" font-weight="700">CEL (K8s 1.30+)</text>
+    <text x="510" y="585" text-anchor="middle" fill="#ef6c00" font-size="10">ValidatingAdmissionPolicy (native)</text>
+    
+    <text x="690" y="570" text-anchor="middle" fill="#2e7d32" font-weight="700">Custom Controller</text>
+    <text x="690" y="585" text-anchor="middle" fill="#2e7d32" font-size="10">Conflict Resolution Engine</text>
+  </g>
+</svg>

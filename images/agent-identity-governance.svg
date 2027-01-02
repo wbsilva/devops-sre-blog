@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="badGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffcdd2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef9a9a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8e6c9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a5d6a7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="stackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="600" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Governança de AI Agents: Identidade Própria vs Emprestada</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">"An agent's actions shouldn't be indistinguishable from its creator's" — Digital IT News 2027</text>
+  
+  <!-- BAD: Identidade Emprestada -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="80" width="400" height="240" rx="16" fill="url(#badGrad)" stroke="#c62828" stroke-width="3"/>
+    <text x="230" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#c62828">❌ IDENTIDADE EMPRESTADA (Anti-pattern)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#5a1a1a">
+    <text x="50" y="150">👤 Dev: alice@company.com</text>
+    <text x="50" y="175">🤖 Agent usa token da Alice</text>
+    <text x="50" y="200">📋 Audit Log: "alice@company.com restartou pod"</text>
+    <text x="50" y="225">🚪 Alice sai da empresa → token revogado</text>
+    <text x="50" y="250">👻 Agent para OU age como "ghost"</text>
+    <text x="50" y="275">❓ Quem fez o que? IMPOSSÍVEL SABER</text>
+    <text x="50" y="300">⚖️ Regulador: "Onde está a trilha do sistema autônomo?"</text>
+  </g>
+  
+  <!-- GOOD: Identidade Própria -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="80" width="400" height="240" rx="16" fill="url(#goodGrad)" stroke="#2e7d32" stroke-width="3"/>
+    <text x="670" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#2e7d32">✅ IDENTIDADE PRÓPRIA (Padrão 2027)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#1a5a1a">
+    <text x="490" y="150">🤖 Agent: sre-agent-payment-prod</text>
+    <text x="490" y="175">🆔 SPIFFE ID: spiffe://cluster.local/ns/sre-system/sa/sre-agent-payment-prod</text>
+    <text x="490" y="200">👥 Named Owner: team-platform @company.com</text>
+    <text x="490" y="225">🔄 Lifecycle: create → rotate (24h) → revoke (independente)</text>
+    <text x="490" y="250">📋 Audit Log: "sre-agent-payment-prod restartou pod (job=resize-hpa)"</text>
+    <text x="490" y="275">🔍 Rastreabilidade TOTAL + Accountability</text>
+    <text x="490" y="300">✅ Regulador: "Trilha completa, identidade separada"</text>
+  </g>
+  
+  <!-- ARCHITECTURE STACK -->
+  <text x="450" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a2e">Agent Identity Stack 2027</text>
+  
+  <!-- Identity Layer -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="365" width="270" height="200" rx="12" fill="url(#stackGrad)" stroke="#1565c0" stroke-width="2"/>
+    <text x="165" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1565c0">🆔 IDENTITY LAYER</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#0d3a8a">
+    <text x="50" y="415">• SPIFFE/SPIRE (Workload Identity)</text>
+    <text x="50" y="435">• cert-manager (X.509 Rotation 24h)</text>
+    <text x="50" y="455">• OIDC Provider (Keycloak/Cloud IAM)</text>
+    <text x="50" y="475">• Agent Registry CRD</text>
+    <text x="50" y="495">• Named Owner + Lifecycle</text>
+  </g>
+  
+  <!-- Policy Layer -->
+  <g filter="url(#shadow)">
+    <rect x="315" y="365" width="270" height="200" rx="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="450" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#6a1b9a">🛡️ POLICY & AUTHZ</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#4a107a">
+    <text x="335" y="415">• OPA/Gatekeeper (Admission Control)</text>
+    <text x="335" y="435">• Kyverno (Validating/Mutating)</text>
+    <text x="335" y="455">• CEL Expressions (K8s 1.30+ Native)</text>
+    <text x="335" y="475">• Risk Tier Engine</text>
+    <text x="335" y="495">  (Low/Med/High/Critical)</text>
+  </g>
+  
+  <!-- Audit Layer -->
+  <g filter="url(#shadow)">
+    <rect x="600" y="365" width="270" height="200" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="735" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2e7d32">📋 AUDIT & ACCOUNTABILITY</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="620" y="415">• System-of-Record Immutable Log</text>
+    <text x="620" y="435">  (Cloud Audit / OTel+SigNoz/Loki)</text>
+    <text x="620" y="455">• Decision Log</text>
+    <text x="620" y="475">  (What/Why/Confidence/Alternatives)</text>
+    <text x="620" y="495">• Rollback Verification (Pre-action)</text>
+    <text x="620" y="515">• Approval Gates por Risk Tier</text>
+  </g>
+  
+  <!-- Flow arrows -->
+  <path d="M 300 465 Q 315 465 330 465" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowFlow)"/>
+  <path d="M 585 465 Q 600 465 615 465" stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrowFlow)"/>
+  
+  <!-- Key Requirements Box -->
+  <rect x="150" y="580" width="600" height="30" rx="8" fill="#fff8e1" stroke="#f57f17" stroke-width="2" filter="url(#shadow)"/>
+  <text x="450" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#f57f17">🎯 2027 MANDATORY: Agent Identity + Scoped Permissions + Immutable Audit + External Rollback + Approval Gates</text>
+</svg>
