@@ -1,0 +1,57 @@
+<!doctype html><html lang=pt-br><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><title>Blog DevOps/SRE</title><meta name=viewport content="width=device-width,minimum-scale=1"><meta name=description content="Dicas de DevOps, SRE, Kubernetes, Docker, Terraform e automação"><meta name=generator content="Hugo 0.173.2"><meta name=robots content="index, follow"><meta name=author content="Willian Silva"><link rel=stylesheet href=/devops-sre-blog/ananke/css/main.1c9f6d7d477d8da34d1c0d282b0d7a3d14042da8f77b712d9ecc2ac7aa30510b.css integrity="sha256-HJ9tfUd9jaNNHA0oKw16PRQELaj3e3Etnswqx6owUQs=" crossorigin=anonymous><script>(function(){"use strict";function t(){for(var t=document.querySelectorAll(".code-block .code-copy[hidden]"),e=0;e<t.length;e++)t[e].hidden=!1}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t();function e(e){var t=e.querySelector(".code-copy-label"),n=t?t.textContent:null;e.classList.add("is-copied"),t&&(t.textContent=e.dataset.copied||"Copied"),window.setTimeout(function(){e.classList.remove("is-copied"),t&&n!==null&&(t.textContent=n)},2e3)}function n(e){var n,t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="absolute",t.style.left="-9999px",document.body.appendChild(t),t.select(),n=!1;try{n=document.execCommand("copy")}catch{n=!1}return document.body.removeChild(t),n}function s(t){var s,o,a,i=t.closest(".code-block");if(!i)return;if(s=i.querySelector("pre"),!s)return;a=s.querySelector("code")||s,o=a.innerText,navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(o).then(function(){e(t)},function(){n(o)&&e(t)}):n(o)&&e(t)}document.addEventListener("click",function(e){var t=e.target.closest(".code-copy");t&&s(t)})})()</script><link href=/devops-sre-blog/tags/opentelemetry/index.xml rel=alternate type=application/rss+xml title="Blog DevOps/SRE"><link href=/devops-sre-blog/tags/opentelemetry/index.xml rel=feed type=application/rss+xml title="Blog DevOps/SRE"><link rel=canonical href=https://wbsilva.github.io/devops-sre-blog/tags/opentelemetry/><meta property="og:url" content="https://wbsilva.github.io/devops-sre-blog/tags/opentelemetry/"><meta property="og:site_name" content="Blog DevOps/SRE"><meta property="og:title" content="OpenTelemetry"><meta property="og:description" content="Dicas de DevOps, SRE, Kubernetes, Docker, Terraform e automação"><meta property="og:locale" content="pt_br"><meta property="og:type" content="website"><meta property="og:image" content="https://wbsilva.github.io/images/banner.jpg"><meta itemprop=name content="OpenTelemetry"><meta itemprop=description content="Dicas de DevOps, SRE, Kubernetes, Docker, Terraform e automação"><meta itemprop=dateModified content="2027-02-07T00:00:00+00:00"><meta itemprop=image content="https://wbsilva.github.io/images/banner.jpg"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://wbsilva.github.io/images/banner.jpg"><meta name=twitter:title content="OpenTelemetry"><meta name=twitter:description content="Dicas de DevOps, SRE, Kubernetes, Docker, Terraform e automação"></head><body class="ma0 flex flex-column min-vh-100 avenir bg-near-white production is-term"><header><div class="pb3-m pb6-l bg-black"><nav class="ananke-nav pv3 ph3 ph4-ns" role=navigation data-submenu-mode=split><div class="ananke-nav-inner flex flex-wrap items-center justify-between center"><div class="ananke-nav-group ananke-nav-lead flex-l items-center"><a href=/devops-sre-blog/ class="ananke-nav-brand f3 fw2 hover-white white-90 dib no-underline">Blog DevOps/SRE</a></div><div id=ananke-nav-panel class="ananke-nav-group ananke-nav-panel flex-l items-center"><div class=ananke-socials></div></div></div></nav><div class="tc-l pv3 ph3 ph4-ns"><h1 class="f2 f-subheadline-l fw2 light-silver mb0 lh-title">OpenTelemetry</h1></div></div></header><main class="pb7 flex-grow-1" role=main><article class="pa3 pa4-ns nested-copy-line-height"><section class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy nested-links mid-gray"></section><section class="flex-ns mt5 flex-wrap justify-around"><div class="w-100 w-30-l mb4 relative bg-white"><div class="w-100 mb4 nested-copy-line-height relative bg-white"><div class="mb3 pa4 mid-gray overflow-hidden bg-white"><span class="f6 db">Posts</span>
+<time class="f6 db" datetime=2027-02-07T00:00:00Z>fevereiro 7, 2027</time><h1 class="f3 near-black"><a href=/devops-sre-blog/posts/otel-ebpf-instrumentacao-zero-touch/ class="link black dim">OpenTelemetry + eBPF: Instrumentação Zero-Touch Vira Commodity</a></h1><div class="nested-links f5 lh-copy nested-copy-line-height"><h2 id=a-guerra-acabou-otel-venceu-ebpf-democratizou>A guerra acabou: OTel venceu, eBPF democratizou</h2><blockquote><p>&ldquo;OpenTelemetry (OTel) won the battle for observability standardization in 2026. Vendor-specific agents become a fallback, not a starting point. The winning stack: instrument once with the OTel SDK, send data to a collector — and switch the backend (Prometheus, Datadog, Grafana, SigNoz) arbitrarily without touching application code.&rdquo; — Dev.to 2027</p></blockquote><p><strong>2026</strong>: Padronização consolidada. <strong>2027</strong>: Commodity + auto-instrumentação via eBPF.</p><hr><h2 id=por-que-otel--ebpf--zero-touch>Por Que OTel + eBPF = Zero-Touch</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph LR
+    subgraph Before[2025: Vendor Lock-in + Manual Instrumentation]
+        B1[App code + Datadog SDK]
+        B2[App code + New Relic SDK]
+        B3[App code + Dynatrace SDK]
+        B4[Kernel: blind (no visibility)]
+        B5[Switch backend = rewrite code]
+    end
+
+    subgraph Now[2027: OTel + eBPF = Zero-Touch]
+        N1[App code + OTel SDK (once)]
+        N2[OTel Collector (vendor-agnostic)]
+        N3[Backend: Prometheus/Datadog/Grafana/SigNoz]
+        N4[eBPF: kernel-level auto-instrumentation]
+        N5[Switch backend = config change only]
+    end
+
+    style Before fill:#ffebee,stroke:#c62828
+    style Now fill:#e8f5e9,stroke:#2e7d32</code></pre></div><hr><h2 id=arquitetura-vencedora-2027>Arquitetura Vencedora 2027</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph TB
+    subgraph App[Application Layer]
+        A1[Your Code]
+        A2[OTel SDK (Java/Go/Python/Node/.NET)]
+        A3[Auto-instrumentation agents (OTel Java Agent, etc.)]
+    end
+
+    subgraph Kernel[Kernel Layer (eBPF)]
+        K1[Network: TCP/TLS/HTTP/gRPC/DNS]
+        K2[File System: open/read/write/latency]
+        K3[Process: exec/fork/exit/cpu/mem]
+        K4[Kubernetes: pod/container lifecycle]
+        K5[Zero code changes — eBPF programs attach to kprobes/uprobes/tracepoints]
+    end
+
+    subgraph Collector[OTel Collector (Vendor-Agnostic)]
+        C1[Receivers: OTLP, Prometheus, Jaeger, Zipkin, eBPF]
+        C2[Processors: batch, memory_limiter, transform, filter, tail_sampling]
+        C3[Exporters: Prometheus, OTLP, Datadog, Grafana, Loki, Tempo, SigNoz]
+    end
+
+    subgraph Backends[Observability Backends (Swap Anytime)]
+        B1[Metrics: Prometheus, VictoriaMetrics, Thanos, Datadog, Grafana Cloud]
+        B2[Logs: Loki, Elasticsearch, Datadog, Grafana Loki, SigNoz]
+        B3[Traces: Tempo, Jaeger, Zipkin, Datadog, Grafana Tempo, SigNoz]
+        B4[Profiles: Pyroscope, Grafana Pyroscope, Datadog Continuous Profiler]
+    end
+
+    App --&gt; Collector
+    Kernel --&gt; Collector
+    Collector --&gt; Backends
+    
+    style App fill:#e3f2fd,stroke:#1565c0
+    style Kernel fill:#f3e5f5,stroke:#6a1b9a
+    style Collector fill:#fff8e1,stroke:#f57f17
+    style Backends fill:#e8f5e9,stroke:#2e7d32</code></pre></div><hr><h2 id=ebpf-o-que-vem-de-graça-sem-código>eBPF: O Que Vem &ldquo;De Graça&rdquo; (Sem Código)</h2><table><thead><tr><th>Camada</th><th>O Que eBPF Captura</th><th>Overhead</th></tr></thead><tbody><tr><td><strong>Network</strong></td><td>TCP connect/accept/close, TLS handshake, HTTP/gRPC requests, DNS queries, retransmits, latency p50/p99</td><td>&lt; 1% CPU</td></tr><tr><td><strong>File System</strong></td><td>open/read/write/fsync latency, error codes, throughput</td><td>&lt; 1% CPU</td></tr><tr><td><strong>Process</strong></td><td>exec/fork/exit, CPU time, memory RSS, thread count</td><td>&lt; 0.5% CPU</td></tr><tr><td><strong>Kubernetes</strong></td><td>Pod create/delete, container start/stop, OOM kills, CPU throttling</td><td>Native (kernel)</td></tr><tr><td><strong>Security</strong></td><td>Capability usage, seccomp violations, file access anomalies</td><td>Falco/Tracee</td></tr></tbody></table><p><strong>Ferramentas 2027</strong>: Cilium/Hubble (network + K8s), Tetragon (security + process), Pixie (auto-instrumentation), Odigos (eBPF → OTel), Grafana Beyla (Go/Node auto-instrumentation).</p></div><a href=/devops-sre-blog/posts/otel-ebpf-instrumentacao-zero-touch/ class="ba b--moon-gray bg-light-gray br2 color-inherit dib f7 hover-bg-moon-gray link mt2 ph2 pv1">read more</a></div></div></div></section></article></main><footer class="bg-black bottom-0 w-100 pa3" role=contentinfo><div class="flex flex-wrap justify-between"><a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href=https://wbsilva.github.io/devops-sre-blog/>&copy; Blog DevOps/SRE 2027</a><div class="ph3 ph0-ns"><div class=ananke-socials></div></div></div></footer></body></html>

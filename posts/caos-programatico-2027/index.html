@@ -1,0 +1,201 @@
+<!doctype html><html lang=pt-br><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><title>Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD | Blog DevOps/SRE</title><meta name=viewport content="width=device-width,minimum-scale=1"><meta name=description content="Gartner 2027: resilience engineering maduro; reproducible experiments + automated canaries. Chaos Mesh/Litmus/Gremlin no pipeline. Blast radius, recovery time, confidence score. Dependency maps: AZ failure, 3rd-party latency, DB failover."><meta name=generator content="Hugo 0.173.2"><meta name=robots content="index, follow"><meta name=author content="Willian Silva"><link rel=stylesheet href=/devops-sre-blog/ananke/css/main.1c9f6d7d477d8da34d1c0d282b0d7a3d14042da8f77b712d9ecc2ac7aa30510b.css integrity="sha256-HJ9tfUd9jaNNHA0oKw16PRQELaj3e3Etnswqx6owUQs=" crossorigin=anonymous><script>(function(){"use strict";function t(){for(var t=document.querySelectorAll(".code-block .code-copy[hidden]"),e=0;e<t.length;e++)t[e].hidden=!1}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t();function e(e){var t=e.querySelector(".code-copy-label"),n=t?t.textContent:null;e.classList.add("is-copied"),t&&(t.textContent=e.dataset.copied||"Copied"),window.setTimeout(function(){e.classList.remove("is-copied"),t&&n!==null&&(t.textContent=n)},2e3)}function n(e){var n,t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="absolute",t.style.left="-9999px",document.body.appendChild(t),t.select(),n=!1;try{n=document.execCommand("copy")}catch{n=!1}return document.body.removeChild(t),n}function s(t){var s,o,a,i=t.closest(".code-block");if(!i)return;if(s=i.querySelector("pre"),!s)return;a=s.querySelector("code")||s,o=a.innerText,navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(o).then(function(){e(t)},function(){n(o)&&e(t)}):n(o)&&e(t)}document.addEventListener("click",function(e){var t=e.target.closest(".code-copy");t&&s(t)})})()</script><link rel=canonical href=https://wbsilva.github.io/devops-sre-blog/posts/caos-programatico-2027/><meta property="og:url" content="https://wbsilva.github.io/devops-sre-blog/posts/caos-programatico-2027/"><meta property="og:site_name" content="Blog DevOps/SRE"><meta property="og:title" content="Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD"><meta property="og:description" content="Gartner 2027: resilience engineering maduro; reproducible experiments + automated canaries. Chaos Mesh/Litmus/Gremlin no pipeline. Blast radius, recovery time, confidence score. Dependency maps: AZ failure, 3rd-party latency, DB failover."><meta property="og:locale" content="pt_br"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2027-02-13T00:00:00+00:00"><meta property="article:modified_time" content="2027-02-13T00:00:00+00:00"><meta property="article:tag" content="Chaos Engineering"><meta property="article:tag" content="Failure Domain"><meta property="article:tag" content="CI/CD"><meta property="article:tag" content="Resilience"><meta property="article:tag" content="Automation"><meta property="og:image" content="https://wbsilva.github.io/images/chaos-programmatic-2027.svg"><meta property="og:image" content="https://wbsilva.github.io/images/failure-domain-modeling.svg"><meta itemprop=name content="Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD"><meta itemprop=description content="Gartner 2027: resilience engineering maduro; reproducible experiments + automated canaries. Chaos Mesh/Litmus/Gremlin no pipeline. Blast radius, recovery time, confidence score. Dependency maps: AZ failure, 3rd-party latency, DB failover."><meta itemprop=datePublished content="2027-02-13T00:00:00+00:00"><meta itemprop=dateModified content="2027-02-13T00:00:00+00:00"><meta itemprop=wordCount content="1024"><meta itemprop=image content="https://wbsilva.github.io/images/chaos-programmatic-2027.svg"><meta itemprop=image content="https://wbsilva.github.io/images/failure-domain-modeling.svg"><meta itemprop=keywords content="Chaos Engineering,Failure Domain,CI/CD,Resilience,Automation"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://wbsilva.github.io/images/chaos-programmatic-2027.svg"><meta name=twitter:title content="Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD"><meta name=twitter:description content="Gartner 2027: resilience engineering maduro; reproducible experiments + automated canaries. Chaos Mesh/Litmus/Gremlin no pipeline. Blast radius, recovery time, confidence score. Dependency maps: AZ failure, 3rd-party latency, DB failover."></head><body class="ma0 flex flex-column min-vh-100 avenir bg-near-white production is-page is-page page-caos-programatico-2027"><header class="cover bg-center" style=background-image:url(https://wbsilva.github.io/devops-sre-blog/images/chaos-programmatic-2027.svg)><div class=bg-black-60><nav class="ananke-nav pv3 ph3 ph4-ns" role=navigation data-submenu-mode=split><div class="ananke-nav-inner flex flex-wrap items-center justify-between center"><div class="ananke-nav-group ananke-nav-lead flex-l items-center"><a href=/devops-sre-blog/ class="ananke-nav-brand f3 fw2 hover-white white-90 dib no-underline">Blog DevOps/SRE</a></div><div id=ananke-nav-panel class="ananke-nav-group ananke-nav-panel flex-l items-center"><div class=ananke-socials></div></div></div></nav><div class="tc-l pv6 ph3 ph4-ns"><div class="f2 f1-l fw2 white-90 mb0 lh-title">Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD</div><div class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt3 mb4">Gartner 2027: resilience engineering maduro; reproducible experiments + automated canaries. Chaos Mesh/Litmus/Gremlin no pipeline. Blast radius, recovery time, confidence score. Dependency maps: AZ failure, 3rd-party latency, DB failover.</div></div></div></header><main class="pb7 flex-grow-1" role=main><article class="page-caos-programatico-2027 flex-l mw7 center ph3 flex-wrap justify-between"><header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu"><a class="link dim" href=https://wbsilva.github.io/devops-sre-blog/posts/>Posts</a></aside><div id=sharing class="mt3 ananke-socials"></div><h1 class="f1 athelas mt3 mb1">Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD</h1><p class=tracked>By <strong>Willian Silva</strong></p><div class="ananke-post-meta pv4 f6 tracked"><div class="flex flex-wrap"><time datetime=2027-02-13T00:00:00Z>fevereiro 13, 2027</time></div></div></header><div class="nested-copy-line-height lh-copy hyphenate serif f4 nested-links mid-gray pr4-l w-100-l"><h2 id=a-maturidade-chaos-engineering-virou-programa-contínuo>A maturidade: chaos engineering virou programa contínuo</h2><blockquote><p>&ldquo;Resilience engineering matured in 2025 from ad-hoc chaos experiments to programmatic, risk-prioritized testing. Teams are modeling failure domains: what happens when an availability zone fails? When a third-party API adds 2s latency? The emphasis is on reproducible chaos experiments, dependency maps, and automated canaries that exercise failure modes before production traffic sees them.&rdquo; — Gartner 2027 / Leenkup 2027</p></blockquote><p><strong>2025</strong>: Experimentos ad-hoc. <strong>2027</strong>: Programa contínuo, automatizado no CI/CD, com failure domain modeling.</p><hr><h2 id=failure-domain-modeling-o-que-modelar>Failure Domain Modeling: O Que Modelar</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph TB
+    subgraph AZ[Availability Zone Failure]
+        AZ1[AZ us-east-1a DOWN]
+        AZ1 --&gt; AZ2[Pods rescheduled to 1b/1c]
+        AZ2 --&gt; AZ3[PV attachment latency]
+        AZ3 --&gt; AZ4[DNS failover time]
+        AZ4 --&gt; AZ5[Cross-AZ traffic cost]
+    end
+
+    subgraph ThirdParty[3rd-Party Dependency]
+        TP1[Payment Gateway +2s latency]
+        TP1 --&gt; TP2[Circuit breaker triggers]
+        TP2 --&gt; TP3[Fallback: cached responses]
+        TP3 --&gt; TP4[Queue buildup → timeout]
+        TP4 --&gt; TP5[Alert: SLA breach risk]
+    end
+
+    subgraph Database[Database Failover]
+        DB1[Primary DB OOM/crash]
+        DB1 --&gt; DB2[Automatic failover to replica]
+        DB2 --&gt; DB3[Replication lag check]
+        DB3 --&gt; DB4[Connection pool drain]
+        DB4 --&gt; DB5[Read replica promotion time]
+    end
+
+    subgraph Kubernetes[K8s Control Plane]
+        KP1[API Server latency spike]
+        KP1 --&gt; KP2[Controller managers slow]
+        KP2 --&gt; KP3[Scheduler decisions delayed]
+        KP3 --&gt; KP4[Pod startup timeout]
+        KP4 --&gt; KP5[HPA/VPA stale metrics]
+    end
+
+    style AZ fill:#e3f2fd,stroke:#1565c0
+    style ThirdParty fill:#fff3e0,stroke:#ef6c00
+    style Database fill:#e8f5e9,stroke:#2e7d32
+    style Kubernetes fill:#f3e5f5,stroke:#6a1b9a</code></pre></div><hr><h2 id=experimentos-reprodutíveis-chaos-as-code>Experimentos Reprodutíveis (Chaos as Code)</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#75715e># Exemplo: ChaosExperiment CRD (Chaos Mesh / Litmus)</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>apiVersion</span>: <span style=color:#ae81ff>chaos-mesh.org/v1alpha1</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>kind</span>: <span style=color:#ae81ff>NetworkChaos</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>metadata</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>name</span>: <span style=color:#ae81ff>payment-api-az-latency</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>chaos-testing</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>spec</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>action</span>: <span style=color:#ae81ff>delay</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>mode</span>: <span style=color:#ae81ff>one</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>selector</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>namespaces</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#ae81ff>payment-prod</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>labelSelectors</span>:
+</span></span><span style=display:flex><span>      <span style=color:#f92672>app</span>: <span style=color:#ae81ff>payment-api</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>delay</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>latency</span>: <span style=color:#e6db74>&#34;200ms&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>correlation</span>: <span style=color:#e6db74>&#34;25&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>jitter</span>: <span style=color:#e6db74>&#34;50ms&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>duration</span>: <span style=color:#e6db74>&#34;5m&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>scheduler</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>cron</span>: <span style=color:#e6db74>&#34;@every 1h&#34;</span>  <span style=color:#75715e># Automated, recurring</span>
+</span></span><span style=display:flex><span>---
+</span></span><span style=display:flex><span><span style=color:#f92672>apiVersion</span>: <span style=color:#ae81ff>chaos-mesh.org/v1alpha1</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>kind</span>: <span style=color:#ae81ff>PodChaos</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>metadata</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>name</span>: <span style=color:#ae81ff>db-primary-kill</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>chaos-testing</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>spec</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>action</span>: <span style=color:#ae81ff>pod-failure</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>mode</span>: <span style=color:#ae81ff>one</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>selector</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>namespaces</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#ae81ff>database</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>labelSelectors</span>:
+</span></span><span style=display:flex><span>      <span style=color:#f92672>role</span>: <span style=color:#ae81ff>primary</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>duration</span>: <span style=color:#e6db74>&#34;30s&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>scheduler</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>cron</span>: <span style=color:#e6db74>&#34;0 2 * * 1&#34;</span>  <span style=color:#75715e># Weekly Monday 2AM</span>
+</span></span><span style=display:flex><span>---
+</span></span><span style=display:flex><span><span style=color:#f92672>apiVersion</span>: <span style=color:#ae81ff>chaos-mesh.org/v1alpha1</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>kind</span>: <span style=color:#ae81ff>DNSChaos</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>metadata</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>name</span>: <span style=color:#ae81ff>third-party-dns-failure</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>chaos-testing</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>spec</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>action</span>: <span style=color:#ae81ff>error</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>mode</span>: <span style=color:#ae81ff>all</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>selector</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>namespaces</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#ae81ff>payment-prod</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>labelSelectors</span>:
+</span></span><span style=display:flex><span>      <span style=color:#f92672>app</span>: <span style=color:#ae81ff>payment-api</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>error</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>mode</span>: <span style=color:#e6db74>&#34;random&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>code</span>: <span style=color:#e6db74>&#34;SERVFAIL&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>duration</span>: <span style=color:#e6db74>&#34;2m&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>scheduler</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>cron</span>: <span style=color:#e6db74>&#34;@every 6h&#34;</span></span></span></code></pre></div></div><hr><h2 id=automação-no-cicd-chaos-gates>Automação no CI/CD: Chaos Gates</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>sequenceDiagram
+    participant Dev as Developer
+    participant CI as CI Pipeline (GitHub Actions/GitLab CI)
+    participant Chaos as Chaos Controller
+    participant K8s as Staging K8s
+    participant Canary as Canary Analysis (Argo/Flagger)
+    participant Prod as Production
+    
+    Dev-&gt;&gt;CI: Push feature branch
+    CI-&gt;&gt;CI: Unit tests + Integration tests
+    CI-&gt;&gt;CI: Security scans (SAST, SCA, container)
+    CI-&gt;&gt;Chaos: TRIGGER: Pre-deploy chaos experiments
+    Chaos-&gt;&gt;K8s: Inject: latency, pod kill, DNS error
+    Chaos-&gt;&gt;Canary: Monitor: error rate, latency, saturation
+    alt All experiments PASS (SLOs met)
+        Canary-&gt;&gt;CI: ✅ Chaos gate PASSED
+        CI-&gt;&gt;Prod: Deploy to production (canary/blue-green)
+    else Any experiment FAIL (SLO breach)
+        Canary-&gt;&gt;CI: ❌ Chaos gate FAILED
+        CI-&gt;&gt;Dev: Block merge + Report: &#34;AZ failure caused 5% error rate&#34;
+        CI-&gt;&gt;Chaos: Auto-cleanup chaos resources
+    end</code></pre></div><hr><h2 id=métricas-de-sucesso-do-programa-de-chaos>Métricas de Sucesso do Programa de Chaos</h2><table><thead><tr><th>Métrica</th><th>Target 2027</th><th>Definição</th></tr></thead><tbody><tr><td><strong>Blast Radius</strong></td><td>&lt; 5% traffic affected</td><td>% tráfego impactado durante experimento</td></tr><tr><td><strong>Recovery Time (MTTR)</strong></td><td>&lt; 2 min (automated)</td><td>Tempo para sistema auto-recuperar</td></tr><tr><td><strong>Confidence Score</strong></td><td>> 0.9</td><td>Probabilidade de experimento representar falha real</td></tr><tr><td><strong>Experiment Frequency</strong></td><td>Daily (staging), Weekly (prod)</td><td>Cadência automatizada</td></tr><tr><td><strong>Failure Domain Coverage</strong></td><td>100% critical domains</td><td>AZ, 3rd-party, DB, K8s control plane</td></tr><tr><td><strong>Canary Gate Pass Rate</strong></td><td>> 95%</td><td>% deploys que passam chaos gate</td></tr><tr><td><strong>Production Incidents from Known Failures</strong></td><td>0</td><td>Incidentes por falhas já testadas</td></tr></tbody></table><hr><h2 id=ferramentas-2027-para-chaos-programático>Ferramentas 2027 para Chaos Programático</h2><table><thead><tr><th>Categoria</th><th>Ferramentas</th><th>Uso 2027</th></tr></thead><tbody><tr><td><strong>Chaos Platform</strong></td><td>Chaos Mesh, Litmus, Gremlin</td><td>Kubernetes-native, CRD-based</td></tr><tr><td><strong>Failure Injection</strong></td><td>NetworkChaos, PodChaos, DNSChaos, TimeChaos, IOChaos, KernelChaos</td><td>Granular, scoped</td></tr><tr><td><strong>Scheduling</strong></td><td>Cron (recurring), Argo Workflows, GitHub Actions</td><td>Automated, CI/CD integrated</td></tr><tr><td><strong>Observability</strong></td><td>Prometheus/Grafana, Cilium/Hubble, OTel</td><td>Real-time metrics during experiment</td></tr><tr><td><strong>Canary Analysis</strong></td><td>Argo Rollouts, Flagger, Kayenta</td><td>Automated pass/fail gates</td></tr><tr><td><strong>Dependency Mapping</strong></td><td>Cilium/Hubble (eBPF), Service Graph</td><td>Blast radius visualization</td></tr></tbody></table><hr><h2 id=exemplo-pipeline-com-chaos-gate-github-actions>Exemplo: Pipeline com Chaos Gate (GitHub Actions)</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#75715e># .github/workflows/ci-cd-with-chaos.yaml</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>name</span>: <span style=color:#ae81ff>CI/CD with Chaos Gate</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#f92672>on</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>push</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>branches</span>: [<span style=color:#ae81ff>main]</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>pull_request</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>branches</span>: [<span style=color:#ae81ff>main]</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#f92672>jobs</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>test</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>runs-on</span>: <span style=color:#ae81ff>ubuntu-latest</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>steps</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>uses</span>: <span style=color:#ae81ff>actions/checkout@v4</span>
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Run unit/integration tests</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>run</span>: <span style=color:#ae81ff>make test</span>
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Security scans</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>run</span>: <span style=color:#ae81ff>make security-scan</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>chaos-gate</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>needs</span>: <span style=color:#ae81ff>test</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>runs-on</span>: <span style=color:#ae81ff>ubuntu-latest</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>if</span>: <span style=color:#ae81ff>github.event_name == &#39;pull_request&#39; || github.ref == &#39;refs/heads/main&#39;</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>steps</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>uses</span>: <span style=color:#ae81ff>actions/checkout@v4</span>
+</span></span><span style=display:flex><span>      
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Deploy to staging</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>run</span>: |<span style=color:#e6db74>
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          kubectl apply -k overlays/staging
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          kubectl wait --for=condition=ready pod -l app=payment-api -n payment-staging --timeout=300s</span>
+</span></span><span style=display:flex><span>      
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Run Chaos Experiments</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>id</span>: <span style=color:#ae81ff>chaos</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>uses</span>: <span style=color:#ae81ff>chaosiq/chaos-action@v1</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>with</span>:
+</span></span><span style=display:flex><span>          <span style=color:#f92672>experiments</span>: |<span style=color:#e6db74>
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>            - name: network-latency-200ms
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              type: NetworkChaos
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              namespace: payment-staging
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              selector:
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>                app: payment-api
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              delay: 200ms
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              duration: 3m
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>            - name: pod-kill-primary
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              type: PodChaos
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              namespace: database
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              selector:
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>                role: primary
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              action: pod-failure
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>              duration: 30s</span>
+</span></span><span style=display:flex><span>      
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Analyze Results</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>run</span>: |<span style=color:#e6db74>
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          # Check SLOs during chaos
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          ERROR_RATE=$(promquery &#39;sum(rate(http_requests_total{status=~&#34;5..&#34;}[3m])) / sum(rate(http_requests_total[3m]))&#39;)
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          LATENCY_P99=$(promquery &#39;histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[3m])) by (le))&#39;)
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          if (( $(echo &#34;$ERROR_RATE &gt; 0.01&#34; | bc -l) )); then
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>            echo &#34;❌ Chaos gate FAILED: error rate $ERROR_RATE &gt; 1%&#34;
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>            exit 1
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          fi
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          if (( $(echo &#34;$LATENCY_P99 &gt; 0.5&#34; | bc -l) )); then
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>            echo &#34;❌ Chaos gate FAILED: latency p99 ${LATENCY_P99}s &gt; 500ms&#34;
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>            exit 1
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          fi
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          echo &#34;✅ Chaos gate PASSED: error_rate=$ERROR_RATE, latency_p99=${LATENCY_P99}s&#34;</span>
+</span></span><span style=display:flex><span>      
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Cleanup Chaos Resources</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>if</span>: <span style=color:#ae81ff>always()</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>run</span>: <span style=color:#ae81ff>kubectl delete chaos -n chaos-testing --all</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>deploy-prod</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>needs</span>: <span style=color:#ae81ff>chaos-gate</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>runs-on</span>: <span style=color:#ae81ff>ubuntu-latest</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>if</span>: <span style=color:#ae81ff>github.ref == &#39;refs/heads/main&#39; &amp;&amp; success()</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>steps</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>uses</span>: <span style=color:#ae81ff>actions/checkout@v4</span>
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Deploy to production (canary)</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>run</span>: |<span style=color:#e6db74>
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          kubectl apply -k overlays/production
+</span></span></span><span style=display:flex><span><span style=color:#e6db74>          # Argo Rollouts canary analysis will monitor for 10min</span></span></span></code></pre></div></div><hr><h2 id=checklist-de-implementação>Checklist de Implementação</h2><ul><li><input disabled type=checkbox> <strong>Failure Domain Modeling</strong> — Mapear: AZ, 3rd-party, DB, K8s control plane, network</li><li><input disabled type=checkbox> <strong>Chaos Platform</strong> — Deploy Chaos Mesh/Litmus/Gremlin no cluster de staging</li><li><input disabled type=checkbox> <strong>Experimentos CRD</strong> — NetworkChaos, PodChaos, DNSChaos, IOChaos, TimeChaos</li><li><input disabled type=checkbox> <strong>Agendamento Automático</strong> — Cron (staging daily), Cron (prod weekly), CI/CD trigger</li><li><input disabled type=checkbox> <strong>Dependency Maps</strong> — Cilium/Hubble eBPF para blast radius visualization</li><li><input disabled type=checkbox> <strong>Chaos Gates no CI/CD</strong> — Block merge/deploy se SLOs violados durante experimento</li><li><input disabled type=checkbox> <strong>Canary Analysis</strong> — Argo Rollouts/Flagger integrado com chaos results</li><li><input disabled type=checkbox> <strong>Métricas</strong> — Blast radius, MTTR, confidence score, coverage, gate pass rate</li><li><input disabled type=checkbox> <strong>Runbooks Automatizados</strong> — Auto-remediação para falhas conhecidas</li><li><input disabled type=checkbox> <strong>Revisão Mensal</strong> — Novos failure domains, experimentos obsoletos, coverage gaps</li></ul><hr><h2 id=próximo-post-aiops-que-funciona-log-clustering--causal-inference-não-magia--harness-72-orgs-tiveram-incidentes-por-código-ai-gerado-aiops-real--correlação-causal-não-anomaly-detection-básica>Próximo Post: <strong>AIOps Que Funciona: Log Clustering + Causal Inference (Não Magia)</strong> — Harness: 72% orgs tiveram incidentes por código AI-gerado; AIOps real = correlação causal, não anomaly detection básica.</h2><hr><h2 id=monetização>Monetização</h2><ul><li><strong>Chaos Mesh</strong> — Open source (sem afiliado)</li><li><strong>Litmus</strong> — Open source (sem afiliado)</li><li><strong>Gremlin</strong> — Enterprise chaos platform: <code>[seu-link-afiliado]</code></li><li><strong>Argo Rollouts</strong> — Canary analysis + chaos integration: <code>[seu-link-afiliado]</code></li><li><strong>Cilium Enterprise</strong> — Dependency maps + eBPF: <code>[seu-link-afiliado]</code></li><li><strong>Apoie o blog</strong> → <a href=https://ko-fi.com/seuusuario>Ko-fi</a> | <a href=https://picpay.me/seuusuario>PicPay</a></li></ul><ul class=pa0></ul><ul class=pa0><li class="list di"><a href=/devops-sre-blog/tags/chaos-engineering/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Chaos Engineering</a></li><li class="list di"><a href=/devops-sre-blog/tags/failure-domain/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Failure Domain</a></li><li class="list di"><a href=/devops-sre-blog/tags/ci/cd/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">CI/CD</a></li><li class="list di"><a href=/devops-sre-blog/tags/resilience/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Resilience</a></li><li class="list di"><a href=/devops-sre-blog/tags/automation/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Automation</a></li></ul></div></article></main><footer class="bg-black bottom-0 w-100 pa3" role=contentinfo><div class="flex flex-wrap justify-between"><a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href=https://wbsilva.github.io/devops-sre-blog/>&copy; Blog DevOps/SRE 2027</a><div class="ph3 ph0-ns"><div class=ananke-socials></div></div></div></footer></body></html>

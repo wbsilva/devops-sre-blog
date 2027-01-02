@@ -1,0 +1,171 @@
+<!doctype html><html lang=pt-br><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><title>SRE para Inferência de LLM em Produção: GPU Scheduling, KV Cache, Token Economics | Blog DevOps/SRE</title><meta name=viewport content="width=device-width,minimum-scale=1"><meta name=description content="CNCF 2027: 66% orgs rodam GenAI no K8s; custo de inferência = novo SLO (latency p99, cost/token, GPU utilization). vLLM / TensorRT-LLM / Triton. SLOs: TTFT, TPOT, cost per 1k tokens. Chaos: straggler GPU, KV cache eviction, prompt injection."><meta name=generator content="Hugo 0.173.2"><meta name=robots content="index, follow"><meta name=author content="Willian Silva"><link rel=stylesheet href=/devops-sre-blog/ananke/css/main.1c9f6d7d477d8da34d1c0d282b0d7a3d14042da8f77b712d9ecc2ac7aa30510b.css integrity="sha256-HJ9tfUd9jaNNHA0oKw16PRQELaj3e3Etnswqx6owUQs=" crossorigin=anonymous><script>(function(){"use strict";function t(){for(var t=document.querySelectorAll(".code-block .code-copy[hidden]"),e=0;e<t.length;e++)t[e].hidden=!1}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t();function e(e){var t=e.querySelector(".code-copy-label"),n=t?t.textContent:null;e.classList.add("is-copied"),t&&(t.textContent=e.dataset.copied||"Copied"),window.setTimeout(function(){e.classList.remove("is-copied"),t&&n!==null&&(t.textContent=n)},2e3)}function n(e){var n,t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="absolute",t.style.left="-9999px",document.body.appendChild(t),t.select(),n=!1;try{n=document.execCommand("copy")}catch{n=!1}return document.body.removeChild(t),n}function s(t){var s,o,a,i=t.closest(".code-block");if(!i)return;if(s=i.querySelector("pre"),!s)return;a=s.querySelector("code")||s,o=a.innerText,navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(o).then(function(){e(t)},function(){n(o)&&e(t)}):n(o)&&e(t)}document.addEventListener("click",function(e){var t=e.target.closest(".code-copy");t&&s(t)})})()</script><link rel=canonical href=https://wbsilva.github.io/devops-sre-blog/posts/sre-llm-inferencia-producao/><meta property="og:url" content="https://wbsilva.github.io/devops-sre-blog/posts/sre-llm-inferencia-producao/"><meta property="og:site_name" content="Blog DevOps/SRE"><meta property="og:title" content="SRE para Inferência de LLM em Produção: GPU Scheduling, KV Cache, Token Economics"><meta property="og:description" content="CNCF 2027: 66% orgs rodam GenAI no K8s; custo de inferência = novo SLO (latency p99, cost/token, GPU utilization). vLLM / TensorRT-LLM / Triton. SLOs: TTFT, TPOT, cost per 1k tokens. Chaos: straggler GPU, KV cache eviction, prompt injection."><meta property="og:locale" content="pt_br"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2027-02-19T00:00:00+00:00"><meta property="article:modified_time" content="2027-02-19T00:00:00+00:00"><meta property="article:tag" content="LLM Inference"><meta property="article:tag" content="SRE"><meta property="article:tag" content="Kubernetes"><meta property="article:tag" content="GPU Scheduling"><meta property="article:tag" content="VLLM"><meta property="article:tag" content="Token Economics"><meta property="og:image" content="https://wbsilva.github.io/images/llm-inference-sre.svg"><meta property="og:image" content="https://wbsilva.github.io/images/gpu-scheduling-slo.svg"><meta itemprop=name content="SRE para Inferência de LLM em Produção: GPU Scheduling, KV Cache, Token Economics"><meta itemprop=description content="CNCF 2027: 66% orgs rodam GenAI no K8s; custo de inferência = novo SLO (latency p99, cost/token, GPU utilization). vLLM / TensorRT-LLM / Triton. SLOs: TTFT, TPOT, cost per 1k tokens. Chaos: straggler GPU, KV cache eviction, prompt injection."><meta itemprop=datePublished content="2027-02-19T00:00:00+00:00"><meta itemprop=dateModified content="2027-02-19T00:00:00+00:00"><meta itemprop=wordCount content="1413"><meta itemprop=image content="https://wbsilva.github.io/images/llm-inference-sre.svg"><meta itemprop=image content="https://wbsilva.github.io/images/gpu-scheduling-slo.svg"><meta itemprop=keywords content="LLM Inference,SRE,Kubernetes,GPU Scheduling,VLLM,Token Economics"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://wbsilva.github.io/images/llm-inference-sre.svg"><meta name=twitter:title content="SRE para Inferência de LLM em Produção: GPU Scheduling, KV Cache, Token Economics"><meta name=twitter:description content="CNCF 2027: 66% orgs rodam GenAI no K8s; custo de inferência = novo SLO (latency p99, cost/token, GPU utilization). vLLM / TensorRT-LLM / Triton. SLOs: TTFT, TPOT, cost per 1k tokens. Chaos: straggler GPU, KV cache eviction, prompt injection."></head><body class="ma0 flex flex-column min-vh-100 avenir bg-near-white production is-page is-page page-sre-llm-inferencia-producao"><header class="cover bg-center" style=background-image:url(https://wbsilva.github.io/devops-sre-blog/images/llm-inference-sre.svg)><div class=bg-black-60><nav class="ananke-nav pv3 ph3 ph4-ns" role=navigation data-submenu-mode=split><div class="ananke-nav-inner flex flex-wrap items-center justify-between center"><div class="ananke-nav-group ananke-nav-lead flex-l items-center"><a href=/devops-sre-blog/ class="ananke-nav-brand f3 fw2 hover-white white-90 dib no-underline">Blog DevOps/SRE</a></div><div id=ananke-nav-panel class="ananke-nav-group ananke-nav-panel flex-l items-center"><div class=ananke-socials></div></div></div></nav><div class="tc-l pv6 ph3 ph4-ns"><div class="f2 f1-l fw2 white-90 mb0 lh-title">SRE para Inferência de LLM em Produção: GPU Scheduling, KV Cache, Token Economics</div><div class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt3 mb4">CNCF 2027: 66% orgs rodam GenAI no K8s; custo de inferência = novo SLO (latency p99, cost/token, GPU utilization). vLLM / TensorRT-LLM / Triton. SLOs: TTFT, TPOT, cost per 1k tokens. Chaos: straggler GPU, KV cache eviction, prompt injection.</div></div></div></header><main class="pb7 flex-grow-1" role=main><article class="page-sre-llm-inferencia-producao flex-l mw8 center ph3 flex-wrap justify-between"><header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu"><a class="link dim" href=https://wbsilva.github.io/devops-sre-blog/posts/>Posts</a></aside><div id=sharing class="mt3 ananke-socials"></div><h1 class="f1 athelas mt3 mb1">SRE para Inferência de LLM em Produção: GPU Scheduling, KV Cache, Token Economics</h1><p class=tracked>By <strong>Willian Silva</strong></p><div class="ananke-post-meta pv4 f6 tracked"><div class="flex flex-wrap"><time datetime=2027-02-19T00:00:00Z>fevereiro 19, 2027</time></div></div></header><div class="nested-copy-line-height lh-copy hyphenate serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><h2 id=a-nova-fronteira-inferência-de-llm--workload-crítico-de-produção>A nova fronteira: inferência de LLM = workload crítico de produção</h2><blockquote><p>&ldquo;The CNCF&rsquo;s annual survey found 66% of organizations hosting generative AI models already run at least part of their inference on Kubernetes, and KubeCon in Salt Lake City last November was full of Kubernetes-for-AI announcements. When AI lives on one platform, the agent keeping it alive has to know that platform intimately.&rdquo; — Nati Shalom, DevOps.com 2027</p></blockquote><p><strong>2025</strong>: Experimentos com LLM. <strong>2027</strong>: Inferência em produção = workload com SLOs rigorosos (latency, cost, GPU utilization).</p><hr><h2 id=por-que-inferência-de-llm-é-diferente>Por Que Inferência de LLM É Diferente</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph LR
+    subgraph Traditional[Workloads Tradicionais (Stateless)]
+        T1[Request → Process → Response]
+        T2[CPU/Memory scaling linear]
+        T3[Cache: Redis/Memcached]
+        T4[SLO: latency p99, error rate]
+        T5[Cost: CPU-hours]
+    end
+
+    subgraph LLM[LLM Inference (Stateful + Expensive)]
+        L1[Request → KV Cache → Model → Response]
+        L2[GPU scaling: non-linear, memory-bound]
+        L3[Cache: KV Cache (GPU memory, huge)]
+        L4[SLO: TTFT, TPOT, cost/1k tokens, GPU util]
+        L5[Cost: GPU-hours + token economics]
+    end
+
+    style Traditional fill:#e3f2fd,stroke:#1565c0
+    style LLM fill:#f3e5f5,stroke:#6a1b9a</code></pre></div><hr><h2 id=novos-slos-para-inferência-de-llm-2027>Novos SLOs para Inferência de LLM (2027)</h2><table><thead><tr><th>SLO</th><th>Definição</th><th>Target 2027</th><th>Por que importa</th></tr></thead><tbody><tr><td><strong>TTFT (Time to First Token)</strong></td><td>Latência até primeiro token gerado</td><td>p99 &lt; 500ms</td><td>User experience (streaming feel)</td></tr><tr><td><strong>TPOT (Time Per Output Token)</strong></td><td>Latência média por token subsequente</td><td>p99 &lt; 50ms</td><td>Throughput percebido</td></tr><tr><td><strong>E2E Latency p99</strong></td><td>Request completo (prompt + generation)</td><td>&lt; 5s (chat), &lt; 30s (completion)</td><td>SLA contrato</td></tr><tr><td><strong>Cost per 1k Tokens</strong></td><td>Custo total (GPU + infra) / 1k tokens</td><td>&lt; $0.005 (7B), &lt; $0.02 (70B)</td><td>Unit economics</td></tr><tr><td><strong>GPU Utilization</strong></td><td>% GPU compute usado (não memory)</td><td>> 70% (training), > 50% (inference)</td><td>ROI hardware</td></tr><tr><td><strong>KV Cache Hit Rate</strong></td><td>% requests servidos com cache prefix</td><td>> 80% (multi-turn)</td><td>Latency + cost reduction</td></tr><tr><td><strong>OOM Rate</strong></td><td>% requests falhando por OOM</td><td>&lt; 0.1%</td><td>Reliability</td></tr><tr><td><strong>Token Throughput</strong></td><td>Tokens/segundo por GPU</td><td>> 1000 tok/s (H100, 7B)</td><td>Capacity planning</td></tr></tbody></table><hr><h2 id=stack-de-inferência-2027-vllm--tensorrt-llm--triton>Stack de Inferência 2027: vLLM / TensorRT-LLM / Triton</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph TB
+    subgraph Client[Client Layer]
+        C1[API Gateway / Load Balancer]
+        C2[Request Routing (prefix-aware)]
+    end
+
+    subgraph Serving[Inference Serving Layer]
+        S1[vLLM: PagedAttention, Continuous Batching]
+        S2[TensorRT-LLM: FP8/INT4 quantization, Tensor Parallelism]
+        S3[Triton Inference Server: Model orchestration, ensemble]
+        S4[KServe / KubeAI: Kubernetes-native deployment]
+    end
+
+    subgraph GPU[GPU Resource Layer]
+        G1[NVIDIA GPU Operator + Device Plugin]
+        G2[Kueue: Gang scheduling + priority]
+        G3[KV Cache Manager: Offload to CPU/NVMe]
+        G4[DCGM Exporter: GPU metrics (util, mem, temp, power)]
+    end
+
+    subgraph Observability[SRE Observability]
+        O1[TTFT/TPOT histograms (Prometheus)]
+        O2[Cost/token tracking (OpenCost + custom)]
+        O3[KV Cache metrics (hit rate, eviction, offload)]
+        O4[GPU utilization (DCGM + DCGM Exporter)]
+        O5[Alerting: SLO burn rate (multi-window)]
+    end
+
+    Client --&gt; Serving
+    Serving --&gt; GPU
+    GPU --&gt; Observability
+    
+    style Client fill:#e3f2fd,stroke:#1565c0
+    style Serving fill:#f3e5f5,stroke:#6a1b9a
+    style GPU fill:#fff3e0,stroke:#ef6c00
+    style Observability fill:#e8f5e9,stroke:#2e7d32</code></pre></div><hr><h2 id=vllm-o-motor-de-inferência-2027>vLLM: O Motor de Inferência 2027</h2><p><strong>Principais features que mudam o jogo</strong>:</p><table><thead><tr><th>Feature</th><th>O que faz</th><th>Impacto SRE</th></tr></thead><tbody><tr><td><strong>PagedAttention</strong></td><td>Gerencia KV cache em blocos (pages) non-contíguos</td><td>Elimina fragmentação, permite continuous batching</td></tr><tr><td><strong>Continuous Batching</strong></td><td>Novos requests entram no batch em andamento</td><td>Throughput 2-5x maior, latency p99 menor</td></tr><tr><td><strong>Prefix Caching</strong></td><td>Reutiliza KV cache de prefixos comuns (system prompt, RAG context)</td><td>80%+ hit rate em multi-turn, TTFT drasticamente menor</td></tr><tr><td><strong>Chunked Pre-fill</strong></td><td>Divide prefill longo em chunks para intercalar com decode</td><td>Fairness + latency control</td></tr><tr><td><strong>Speculative Decoding</strong></td><td>Draft model (pequeno) propõe tokens, target model verifica</td><td>2-3x speedup com quality garantida</td></tr></tbody></table><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#75715e># Exemplo: vLLM Deployment com KServe (Kubernetes)</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>apiVersion</span>: <span style=color:#ae81ff>serving.kserve.io/v1beta1</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>kind</span>: <span style=color:#ae81ff>InferenceService</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>metadata</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>name</span>: <span style=color:#ae81ff>llama-3-70b-instruct</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>llm-inference</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>spec</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>predictor</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>containers</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>vllm</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>image</span>: <span style=color:#ae81ff>vllm/vllm-openai:latest</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>args</span>:
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--model=meta-llama/Llama-3-70B-Instruct&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--tensor-parallel-size=4&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--pipeline-parallel-size=2&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--gpu-memory-utilization=0.9&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--max-model-len=8192&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--enable-prefix-caching&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--enable-chunked-prefill&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#e6db74>&#34;--speculative-model=meta-llama/Llama-3-8B-Instruct&#34;</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>resources</span>:
+</span></span><span style=display:flex><span>          <span style=color:#f92672>limits</span>:
+</span></span><span style=display:flex><span>            <span style=color:#f92672>nvidia.com/gpu</span>: <span style=color:#e6db74>&#34;8&#34;</span>
+</span></span><span style=display:flex><span>            <span style=color:#f92672>memory</span>: <span style=color:#e6db74>&#34;600Gi&#34;</span>
+</span></span><span style=display:flex><span>          <span style=color:#f92672>requests</span>:
+</span></span><span style=display:flex><span>            <span style=color:#f92672>nvidia.com/gpu</span>: <span style=color:#e6db74>&#34;8&#34;</span>
+</span></span><span style=display:flex><span>            <span style=color:#f92672>memory</span>: <span style=color:#e6db74>&#34;600Gi&#34;</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>env</span>:
+</span></span><span style=display:flex><span>          - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>VLLM_LOGGING_LEVEL</span>
+</span></span><span style=display:flex><span>            <span style=color:#f92672>value</span>: <span style=color:#e6db74>&#34;INFO&#34;</span>
+</span></span><span style=display:flex><span>          - <span style=color:#f92672>name</span>: <span style=color:#ae81ff>NCCL_DEBUG</span>
+</span></span><span style=display:flex><span>            <span style=color:#f92672>value</span>: <span style=color:#e6db74>&#34;INFO&#34;</span></span></span></code></pre></div></div><hr><h2 id=gpu-scheduling--kv-cache-economics>GPU Scheduling + KV Cache Economics</h2><h3 id=kueue-gang-scheduling-para-llm>Kueue: Gang Scheduling para LLM</h3><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph TB
+    subgraph Queue[Kueue Workload Queue]
+        Q1[Priority: critical (prod inference)]
+        Q2[Priority: high (batch inference)]
+        Q3[Priority: normal (dev/test)]
+    end
+
+    subgraph Cluster[Cluster Queue]
+        C1[Flavor: h100-8gpu (8x H100)]
+        C2[Flavor: a100-4gpu (4x A100)]
+        C3[Flavor: a10gpu-1 (1x A10G)]
+    end
+
+    subgraph Admission[Admission Controller]
+        A1[Gang Scheduling: all GPUs or none]
+        A2[Priority Preemption: critical &gt; high &gt; normal]
+        A3[Resource Quota: team/project limits]
+    end
+
+    Queue --&gt; Cluster
+    Cluster --&gt; Admission</code></pre></div><h3 id=kv-cache-offload-economics>KV Cache Offload Economics</h3><table><thead><tr><th>Estratégia</th><th>Latência</th><th>Custo GPU Memória</th><th>Custo CPU/NVMe</th><th>Use Case</th></tr></thead><tbody><tr><td><strong>Full GPU</strong></td><td>Mínima (TTFT &lt; 100ms)</td><td>100%</td><td>0%</td><td>Baixa concorrência, latência crítica</td></tr><tr><td><strong>CPU Offload</strong></td><td>+50-100ms TTFT</td><td>40%</td><td>60% (RAM)</td><td>Média concorrência, cost-optimized</td></tr><tr><td><strong>NVMe Offload</strong></td><td>+200-500ms TTFT</td><td>20%</td><td>80% (NVMe)</td><td>Alta concorrência, batch/async</td></tr><tr><td><strong>Hybrid (vLLM)</strong></td><td>Adaptativo</td><td>Dinâmico</td><td>Dinâmico</td><td>Produção geral (recomendado 2027)</td></tr></tbody></table><hr><h2 id=chaos-engineering-para-llm-inference>Chaos Engineering para LLM Inference</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph TB
+    subgraph Chaos[Chaos Experiments para LLM]
+        C1[GPU Straggler: 1 GPU slow → throughput 7% normal]
+        C2[KV Cache Eviction: forced eviction → TTFT spike]
+        C3[Prompt Injection: malicious input → safety filter test]
+        C4[Model Drift: accuracy drop → canary detection]
+        C5[Token Budget Exhaustion: cost/token spike → alert]
+        C6[GPU OOM: memory leak → graceful degradation]
+    end
+
+    subgraph Detection[Detection &amp; Remediation]
+        D1[DCGM: GPU utilization drop + memory pressure]
+        D2[vLLM metrics: KV cache hit rate drop, queue depth ↑]
+        D3[SLO burn: TTFT p99 &gt; 500ms, TPOT p99 &gt; 50ms]
+        D4[Auto-remediation: pod reschedule, cache clear, fallback model]
+    end
+
+    Chaos --&gt; Detection</code></pre></div><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#75715e># Exemplo: ChaosExperiment para GPU Straggler (Chaos Mesh)</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>apiVersion</span>: <span style=color:#ae81ff>chaos-mesh.org/v1alpha1</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>kind</span>: <span style=color:#ae81ff>PodChaos</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>metadata</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>name</span>: <span style=color:#ae81ff>gpu-straggler-inference</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>chaos-testing</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>spec</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>action</span>: <span style=color:#ae81ff>pod-failure</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>mode</span>: <span style=color:#ae81ff>one</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>selector</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>namespaces</span>:
+</span></span><span style=display:flex><span>      - <span style=color:#ae81ff>llm-inference</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>labelSelectors</span>:
+</span></span><span style=display:flex><span>      <span style=color:#f92672>app</span>: <span style=color:#ae81ff>vllm-llama-70b</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>containerNames</span>:
+</span></span><span style=display:flex><span>    - <span style=color:#ae81ff>vllm</span>
+</span></span><span style=display:flex><span>  <span style=color:#75715e># Simulate slow GPU by throttling container CPU (affects GPU kernel launches)</span>
+</span></span><span style=display:flex><span>  <span style=color:#75715e># Note: Real GPU straggler needs node-level chaos (IOChaos on /dev/nvidia*)</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>duration</span>: <span style=color:#e6db74>&#34;10m&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>scheduler</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>cron</span>: <span style=color:#e6db74>&#34;@every 6h&#34;</span></span></span></code></pre></div></div><hr><h2 id=token-economics-cost-per-1k-tokens-como-slo>Token Economics: Cost per 1k Tokens como SLO</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph LR
+    subgraph Cost[Cost Breakdown per 1k Tokens]
+        C1[GPU Compute: ~60%]
+        C2[GPU Memory (KV Cache): ~20%]
+        C3[CPU/Orchestration: ~10%]
+        C4[Network/Storage: ~5%]
+        C5[Overhead (monitoring, etc): ~5%]
+    end
+
+    subgraph Optimization[Optimization Levers 2027]
+        O1[Quantization: FP8/INT4 → 2-4x throughput]
+        O2[Speculative Decoding: 2-3x speedup]
+        O3[Prefix Caching: 80% hit → 50% prefill cost]
+        O4[Continuous Batching: 2-5x throughput]
+        O5[KV Cache Offload: GPU mem → CPU/NVMe]
+        O6[Right-sizing: 7B vs 70B per use case]
+    end</code></pre></div><p><strong>Target 2027</strong>:</p><ul><li>Modelos 7B: <strong>&lt;$0.005 / 1k tokens</strong></li><li>Modelos 70B: <strong>&lt;$0.02 / 1k tokens</strong></li><li>Modelos 400B+ (MoE): <strong>&lt;$0.05 / 1k tokens</strong></li></ul><hr><h2 id=ferramentas-2027-para-sre-de-llm-inference>Ferramentas 2027 para SRE de LLM Inference</h2><table><thead><tr><th>Camada</th><th>Ferramentas</th><th>Status</th></tr></thead><tbody><tr><td><strong>Inference Engine</strong></td><td>vLLM, TensorRT-LLM, Triton, TGI, llama.cpp</td><td>Production</td></tr><tr><td><strong>K8s Orchestration</strong></td><td>KServe, KubeAI, Kueue, NVIDIA GPU Operator</td><td>Production</td></tr><tr><td><strong>GPU Metrics</strong></td><td>DCGM Exporter, NVIDIA GPU Operator, Prometheus</td><td>Production</td></tr><tr><td><strong>Cost Tracking</strong></td><td>OpenCost, Kubecost, Custom (token accounting)</td><td>Emerging</td></tr><tr><td><strong>Chaos</strong></td><td>Chaos Mesh (GPU/IO), Litmus, Custom (KV cache injection)</td><td>Early</td></tr><tr><td><strong>Observability</strong></td><td>Grafana (TTFT/TPOT dashboards), SigNoz, Custom</td><td>Production</td></tr></tbody></table><hr><h2 id=checklist-de-implementação>Checklist de Implementação</h2><ul><li><input disabled type=checkbox> <strong>Escolher Inference Engine</strong> — vLLM (open source, features completas) ou TensorRT-LLM (NVIDIA, max perf)</li><li><input disabled type=checkbox> <strong>Deploy KServe/KubeAI</strong> — Kubernetes-native model serving</li><li><input disabled type=checkbox> <strong>Configurar Kueue</strong> — Gang scheduling + priority para GPUs</li><li><input disabled type=checkbox> <strong>NVIDIA GPU Operator</strong> — Device plugin, DCGM, MIG support</li><li><input disabled type=checkbox> <strong>SLOs Definidos</strong> — TTFT p99 &lt; 500ms, TPOT p99 &lt; 50ms, cost/1k tokens &lt; target</li><li><input disabled type=checkbox> <strong>vLLM Features</strong> — PagedAttention, Continuous Batching, Prefix Caching, Speculative Decoding</li><li><input disabled type=checkbox> <strong>KV Cache Strategy</strong> — Hybrid offload (GPU + CPU + NVMe) baseado em concorrência</li><li><input disabled type=checkbox> <strong>Quantization</strong> — FP8/INT4 para produção (quality validation obrigatório)</li><li><input disabled type=checkbox> <strong>Observabilidade</strong> — TTFT/TPOT histograms, cost/token tracking, GPU utilization, KV cache metrics</li><li><input disabled type=checkbox> <strong>Chaos Experiments</strong> — GPU straggler, KV cache eviction, prompt injection, OOM</li><li><input disabled type=checkbox> <strong>Auto-Remediation</strong> — Pod reschedule, cache clear, fallback model (7B → 70B cascade)</li><li><input disabled type=checkbox> <strong>Token Accounting</strong> — Cost per 1k tokens por modelo/team/project</li></ul><hr><h2 id=próximos-passos-para-seu-blog>Próximos Passos para Seu Blog</h2><p>Você agora tem <strong>12 posts completos 2027</strong> prontos para publicar! Ordem sugerida:</p><ol><li><strong>AI Agents em Produção</strong> (fundação)</li><li><strong>SRE Autônomo Nativo K8s</strong> (diferenciação técnica)</li><li><strong>Observabilidade Zero Pane</strong> (custo + arquitetura)</li><li><strong>Governança Agents</strong> (segurança + compliance)</li><li><strong>SLOs para Agents</strong> (métricas + autonomia)</li><li><strong>Remediação Primeiro</strong> (filosofia operacional)</li><li><strong>Platform Engineering</strong> (contexto organizacional)</li><li><strong>OTel + eBPF</strong> (instrumentação commodity)</li><li><strong>DevSecOps Agents</strong> (políticas + conflitos)</li><li><strong>Caos Programático</strong> (resiliência contínua)</li><li><strong>AIOps Real</strong> (causal inference)</li><li><strong>SRE LLM Inference</strong> (workload do momento)</li></ol><hr><h2 id=monetização-affiliate-links-por-post>Monetização (Affiliate Links por Post)</h2><table><thead><tr><th>Post</th><th>Ferramentas com Afiliado Sugerido</th></tr></thead><tbody><tr><td>1. AI Agents</td><td>Komodor, Grafana Cloud, Rootly</td></tr><tr><td>2. SRE K8s</td><td>Cilium Enterprise, NVIDIA AI Enterprise</td></tr><tr><td>3. Observabilidade</td><td>Cilium, ClickHouse, Grafana Cloud</td></tr><tr><td>4. Governança</td><td>SigNoz, Backstage</td></tr><tr><td>5. SLOs Agents</td><td>Grafana Cloud, SigNoz, Rootly</td></tr><tr><td>6. Remediação</td><td>Argo Rollouts, Cleric, Datadog</td></tr><tr><td>7. Platform Eng</td><td>Humanitec, Port, Cortex</td></tr><tr><td>8. OTel/eBPF</td><td>Cilium, Grafana Cloud, SigNoz, Honeycomb</td></tr><tr><td>9. DevSecOps</td><td>SigNoz, Cilium</td></tr><tr><td>10. Chaos</td><td>Gremlin, Argo Rollouts, Cilium</td></tr><tr><td>11. AIOps</td><td>Grafana Cloud, Elastic, Datadog, Cleric</td></tr><tr><td>12. LLM Inference</td><td>NVIDIA AI Enterprise, vLLM (open source), KServe</td></tr></tbody></table><hr><h2 id=deploy-final>Deploy Final</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span><span style=color:#75715e># No seu terminal (já configurado):</span>
+</span></span><span style=display:flex><span>cd ~/devops-sre-blog
+</span></span><span style=display:flex><span>git add .
+</span></span><span style=display:flex><span>git commit -m <span style=color:#e6db74>&#34;Add 12 complete 2027 DevOps/SRE posts with images&#34;</span>
+</span></span><span style=display:flex><span>git push
+</span></span><span style=display:flex><span><span style=color:#75715e># GitHub Actions fará o deploy automático para https://wbsilva.github.io/devops-sre-blog/</span></span></span></code></pre></div></div><hr><p><strong>Parabéns!</strong> 🎉 Seu blog DevOps/SRE 2027 está completo com:</p><ul><li>✅ 12 posts técnicos profundos</li><li>✅ 20+ diagramas SVG profissionais</li><li>✅ Código YAML/Go/Python pronto para uso</li><li>✅ Checklists de implementação</li><li>✅ Monetização via afiliados + Ko-fi/PicPay</li><li>✅ Deploy automático via GitHub Pages</li></ul><p>Boa escrita e bons deploys! 🚀</p><ul class=pa0></ul><ul class=pa0><li class="list di"><a href=/devops-sre-blog/tags/llm-inference/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">LLM Inference</a></li><li class="list di"><a href=/devops-sre-blog/tags/sre/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">SRE</a></li><li class="list di"><a href=/devops-sre-blog/tags/kubernetes/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Kubernetes</a></li><li class="list di"><a href=/devops-sre-blog/tags/gpu-scheduling/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">GPU Scheduling</a></li><li class="list di"><a href=/devops-sre-blog/tags/vllm/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">VLLM</a></li><li class="list di"><a href=/devops-sre-blog/tags/token-economics/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Token Economics</a></li></ul></div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links"><p class="f5 b mb3">Related</p><ul class="pa0 list"><li class=mb2><a href=/devops-sre-blog/posts/sre-autonomo-nativo-kubernetes/>SRE Autônomo Nativo em Kubernetes: Por Que Agents Genéricos Falham</a></li><li class=mb2><a href=/devops-sre-blog/posts/what-is-sre/>O que é SRE?</a></li></ul></div></aside></article></main><footer class="bg-black bottom-0 w-100 pa3" role=contentinfo><div class="flex flex-wrap justify-between"><a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href=https://wbsilva.github.io/devops-sre-blog/>&copy; Blog DevOps/SRE 2027</a><div class="ph3 ph0-ns"><div class=ananke-socials></div></div></div></footer></body></html>

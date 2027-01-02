@@ -1,0 +1,242 @@
+<!doctype html><html lang=pt-br><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><title>DevSecOps para Agents: Policy-as-Code + Zero-Trust para Identidades Sintéticas | Blog DevOps/SRE</title><meta name=viewport content="width=device-width,minimum-scale=1"><meta name=description content="Forbes 2027: primeiro breach causado por agent vai catapultar tema. Credentials + spending limits não resolvem conflitos de objetivos. Agent permissions por job, shared service health view, conflict resolution."><meta name=generator content="Hugo 0.173.2"><meta name=robots content="index, follow"><meta name=author content="Willian Silva"><link rel=stylesheet href=/devops-sre-blog/ananke/css/main.1c9f6d7d477d8da34d1c0d282b0d7a3d14042da8f77b712d9ecc2ac7aa30510b.css integrity="sha256-HJ9tfUd9jaNNHA0oKw16PRQELaj3e3Etnswqx6owUQs=" crossorigin=anonymous><script>(function(){"use strict";function t(){for(var t=document.querySelectorAll(".code-block .code-copy[hidden]"),e=0;e<t.length;e++)t[e].hidden=!1}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t):t();function e(e){var t=e.querySelector(".code-copy-label"),n=t?t.textContent:null;e.classList.add("is-copied"),t&&(t.textContent=e.dataset.copied||"Copied"),window.setTimeout(function(){e.classList.remove("is-copied"),t&&n!==null&&(t.textContent=n)},2e3)}function n(e){var n,t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="absolute",t.style.left="-9999px",document.body.appendChild(t),t.select(),n=!1;try{n=document.execCommand("copy")}catch{n=!1}return document.body.removeChild(t),n}function s(t){var s,o,a,i=t.closest(".code-block");if(!i)return;if(s=i.querySelector("pre"),!s)return;a=s.querySelector("code")||s,o=a.innerText,navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(o).then(function(){e(t)},function(){n(o)&&e(t)}):n(o)&&e(t)}document.addEventListener("click",function(e){var t=e.target.closest(".code-copy");t&&s(t)})})()</script><link rel=canonical href=https://wbsilva.github.io/devops-sre-blog/posts/devsecops-agents-policy-as-code/><meta property="og:url" content="https://wbsilva.github.io/devops-sre-blog/posts/devsecops-agents-policy-as-code/"><meta property="og:site_name" content="Blog DevOps/SRE"><meta property="og:title" content="DevSecOps para Agents: Policy-as-Code + Zero-Trust para Identidades Sintéticas"><meta property="og:description" content="Forbes 2027: primeiro breach causado por agent vai catapultar tema. Credentials + spending limits não resolvem conflitos de objetivos. Agent permissions por job, shared service health view, conflict resolution."><meta property="og:locale" content="pt_br"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2027-02-10T00:00:00+00:00"><meta property="article:modified_time" content="2027-02-10T00:00:00+00:00"><meta property="article:tag" content="DevSecOps"><meta property="article:tag" content="AI Agents"><meta property="article:tag" content="Policy as Code"><meta property="article:tag" content="Zero Trust"><meta property="article:tag" content="Agent Identity"><meta property="og:image" content="https://wbsilva.github.io/images/devsecops-agents.svg"><meta property="og:image" content="https://wbsilva.github.io/images/agent-conflict-resolution.svg"><meta itemprop=name content="DevSecOps para Agents: Policy-as-Code + Zero-Trust para Identidades Sintéticas"><meta itemprop=description content="Forbes 2027: primeiro breach causado por agent vai catapultar tema. Credentials + spending limits não resolvem conflitos de objetivos. Agent permissions por job, shared service health view, conflict resolution."><meta itemprop=datePublished content="2027-02-10T00:00:00+00:00"><meta itemprop=dateModified content="2027-02-10T00:00:00+00:00"><meta itemprop=wordCount content="1116"><meta itemprop=image content="https://wbsilva.github.io/images/devsecops-agents.svg"><meta itemprop=image content="https://wbsilva.github.io/images/agent-conflict-resolution.svg"><meta itemprop=keywords content="DevSecOps,AI Agents,Policy as Code,Zero Trust,Agent Identity"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://wbsilva.github.io/images/devsecops-agents.svg"><meta name=twitter:title content="DevSecOps para Agents: Policy-as-Code + Zero-Trust para Identidades Sintéticas"><meta name=twitter:description content="Forbes 2027: primeiro breach causado por agent vai catapultar tema. Credentials + spending limits não resolvem conflitos de objetivos. Agent permissions por job, shared service health view, conflict resolution."></head><body class="ma0 flex flex-column min-vh-100 avenir bg-near-white production is-page is-page page-devsecops-agents-policy-as-code"><header class="cover bg-center" style=background-image:url(https://wbsilva.github.io/devops-sre-blog/images/devsecops-agents.svg)><div class=bg-black-60><nav class="ananke-nav pv3 ph3 ph4-ns" role=navigation data-submenu-mode=split><div class="ananke-nav-inner flex flex-wrap items-center justify-between center"><div class="ananke-nav-group ananke-nav-lead flex-l items-center"><a href=/devops-sre-blog/ class="ananke-nav-brand f3 fw2 hover-white white-90 dib no-underline">Blog DevOps/SRE</a></div><div id=ananke-nav-panel class="ananke-nav-group ananke-nav-panel flex-l items-center"><div class=ananke-socials></div></div></div></nav><div class="tc-l pv6 ph3 ph4-ns"><div class="f2 f1-l fw2 white-90 mb0 lh-title">DevSecOps para Agents: Policy-as-Code + Zero-Trust para Identidades Sintéticas</div><div class="fw1 f5 f3-l white-80 measure-wide-l center lh-copy mt3 mb4">Forbes 2027: primeiro breach causado por agent vai catapultar tema. Credentials + spending limits não resolvem conflitos de objetivos. Agent permissions por job, shared service health view, conflict resolution.</div></div></div></header><main class="pb7 flex-grow-1" role=main><article class="page-devsecops-agents-policy-as-code flex-l mw8 center ph3 flex-wrap justify-between"><header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu"><a class="link dim" href=https://wbsilva.github.io/devops-sre-blog/posts/>Posts</a></aside><div id=sharing class="mt3 ananke-socials"></div><h1 class="f1 athelas mt3 mb1">DevSecOps para Agents: Policy-as-Code + Zero-Trust para Identidades Sintéticas</h1><p class=tracked>By <strong>Willian Silva</strong></p><div class="ananke-post-meta pv4 f6 tracked"><div class="flex flex-wrap"><time datetime=2027-02-10T00:00:00Z>fevereiro 10, 2027</time></div></div></header><div class="nested-copy-line-height lh-copy hyphenate serif f4 nested-links mid-gray pr4-l w-two-thirds-l"><h2 id=o-alerta-breach-por-ai-agent-é-questão-de-tempo>O alerta: breach por AI agent é questão de tempo</h2><blockquote><p>&ldquo;In 2027, companies need to stop letting agents borrow their creators&rsquo; identities. If an agent operates with my permissions, what happens when I leave? If it grants the wrong access, does the audit log say I did it? An agent&rsquo;s actions shouldn&rsquo;t be indistinguishable from its creator&rsquo;s.&rdquo; — Digital IT News 2027</p></blockquote><p><strong>Forbes Tech Council 2027</strong>: O primeiro breach público causado por um AI agent vai catapultar governança de agents para prioridade #1. Quem implementar <em>agora</em> policy-as-code, zero-trust para identidades sintéticas e conflict resolution sai na frente.</p><hr><h2 id=por-que-credentials--spending-limits-não-bastam>Por Que Credentials + Spending Limits Não Bastam</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph LR
+    subgraph Insufficient[❌ Insuficiente 2026]
+        I1[Agent usa credenciais do dev]
+        I2[Spending limit: $1000/mês]
+        I3[Conflito: Cost Agent vs Reliability Agent]
+        I4[Ambos dentro do limite, ambos &#34;certos&#34;]
+        I5[Resultado: loop infinito scale up/down]
+    end
+
+    subgraph Required[✅ Necessário 2027]
+        R1[Agent Identity própria (SPIFFE)]
+        R2[Permissions por JOB (não blanket)]
+        R3[Shared Service Health View]
+        R4[Dependency Map + Conflict Resolution]
+        R5[Policy-as-Code (OPA/Kyverno/CEL)]
+    end
+
+    style Insufficient fill:#ffebee,stroke:#c62828
+    style Required fill:#e8f5e9,stroke:#2e7d32</code></pre></div><hr><h2 id=arquitetura-devsecops-para-agents-2027>Arquitetura DevSecOps para Agents 2027</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>graph TB
+    subgraph Identity[Agent Identity &amp; Zero Trust]
+        I1[SPIFFE/SPIRE Workload Identity]
+        I2[AgentIdentity CRD (name, owner, lifecycle)]
+        I3[cert-manager rotation 24h]
+        I4[OIDC + mTLS (ISTIO/Linkerd)]
+        I5[Named Owner + Slack/Email]
+    end
+
+    subgraph Policy[Policy-as-Code (Guardrails)]
+        P1[OPA/Gatekeeper Admission Control]
+        P2[Kyverno Validating/Mutating Policies]
+        P3[CEL Expressions (K8s 1.30+ Native)]
+        P4[Risk Tier Engine: Low/Med/High/Critical]
+        P5[Approval Gates: auto/approval/2-person]
+    end
+
+    subgraph Conflict[Conflict Resolution Engine]
+        C1[Shared Service Health View]
+        C2[Live Dependency Map (eBPF/Cilium)]
+        C3[Change Log Integration (GitOps)]
+        C4[Priority Rules: reliability &gt; cost &gt; performance]
+        C5[Agent-to-Agent Communication Protocol]
+    end
+
+    subgraph Audit[Audit &amp; Accountability]
+        A1[System-of-Record Immutable Log]
+        A2[Decision Log: what/why/confidence/alternatives]
+        A3[Rollback Verification (pre-action)]
+        A4[Approval Trail (human-in-loop)]
+        A5[Compliance Reports (SOC2, ISO27001)]
+    end
+
+    Identity --&gt; Policy
+    Policy --&gt; Conflict
+    Conflict --&gt; Audit
+    
+    style Identity fill:#e3f2fd,stroke:#1565c0
+    style Policy fill:#f3e5f5,stroke:#6a1b9a
+    style Conflict fill:#fff3e0,stroke:#ef6c00
+    style Audit fill:#e8f5e9,stroke:#2e7d32</code></pre></div><hr><h2 id=permissões-por-job-não-blanket-access>Permissões Por Job (Não Blanket Access)</h2><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#75715e># Exemplo: AgentPermissions CRD</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>apiVersion</span>: <span style=color:#ae81ff>security.sre.example.com/v1</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>kind</span>: <span style=color:#ae81ff>AgentPermissions</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>metadata</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>name</span>: <span style=color:#ae81ff>sre-agent-payment-prod</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>sre-system</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>spec</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>agentRef</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>name</span>: <span style=color:#ae81ff>sre-agent-payment-prod</span>
+</span></span><span style=display:flex><span>    <span style=color:#f92672>namespace</span>: <span style=color:#ae81ff>sre-system</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>permissions</span>:
+</span></span><span style=display:flex><span>    - <span style=color:#f92672>job</span>: <span style=color:#e6db74>&#34;resize-hpa&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>description</span>: <span style=color:#e6db74>&#34;Scale HPA replicas within limits&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>resources</span>:
+</span></span><span style=display:flex><span>        - <span style=color:#f92672>apiGroups</span>: [<span style=color:#e6db74>&#34;autoscaling&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>resources</span>: [<span style=color:#e6db74>&#34;horizontalpodautoscalers&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>verbs</span>: [<span style=color:#e6db74>&#34;patch&#34;</span>, <span style=color:#e6db74>&#34;update&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>namespaces</span>: [<span style=color:#e6db74>&#34;payment-prod&#34;</span>, <span style=color:#e6db74>&#34;payment-staging&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>constraints</span>:
+</span></span><span style=display:flex><span>        <span style=color:#f92672>minReplicas</span>: <span style=color:#ae81ff>3</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>maxReplicas</span>: <span style=color:#ae81ff>50</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>riskTier</span>: <span style=color:#e6db74>&#34;low&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>autoApproved</span>: <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>gate</span>: <span style=color:#e6db74>&#34;pre-authorized-low-risk&#34;</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    - <span style=color:#f92672>job</span>: <span style=color:#e6db74>&#34;restart-pod&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>description</span>: <span style=color:#e6db74>&#34;Restart stateless pods (not databases)&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>resources</span>:
+</span></span><span style=display:flex><span>        - <span style=color:#f92672>apiGroups</span>: [<span style=color:#e6db74>&#34;&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>resources</span>: [<span style=color:#e6db74>&#34;pods&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>verbs</span>: [<span style=color:#e6db74>&#34;delete&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>namespaces</span>: [<span style=color:#e6db74>&#34;payment-prod&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>constraints</span>:
+</span></span><span style=display:flex><span>        <span style=color:#f92672>labelSelector</span>: <span style=color:#e6db74>&#34;app!=database,app!=stateful&#34;</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>maxPerHour</span>: <span style=color:#ae81ff>10</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>riskTier</span>: <span style=color:#e6db74>&#34;low&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>autoApproved</span>: <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    - <span style=color:#f92672>job</span>: <span style=color:#e6db74>&#34;apply-config-patch&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>description</span>: <span style=color:#e6db74>&#34;Patch ConfigMaps/Secrets (non-sensitive)&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>resources</span>:
+</span></span><span style=display:flex><span>        - <span style=color:#f92672>apiGroups</span>: [<span style=color:#e6db74>&#34;&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>resources</span>: [<span style=color:#e6db74>&#34;configmaps&#34;</span>, <span style=color:#e6db74>&#34;secrets&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>verbs</span>: [<span style=color:#e6db74>&#34;patch&#34;</span>, <span style=color:#e6db74>&#34;update&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>namespaces</span>: [<span style=color:#e6db74>&#34;payment-prod&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>constraints</span>:
+</span></span><span style=display:flex><span>        <span style=color:#f92672>forbiddenKeys</span>: [<span style=color:#e6db74>&#34;password&#34;</span>, <span style=color:#e6db74>&#34;token&#34;</span>, <span style=color:#e6db74>&#34;key&#34;</span>, <span style=color:#e6db74>&#34;cert&#34;</span>]
+</span></span><span style=display:flex><span>        <span style=color:#f92672>maxPerDay</span>: <span style=color:#ae81ff>5</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>riskTier</span>: <span style=color:#e6db74>&#34;medium&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>requiresApproval</span>: <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>approvers</span>: [<span style=color:#e6db74>&#34;platform-lead@company.com&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>gate</span>: <span style=color:#e6db74>&#34;approval-required&#34;</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    - <span style=color:#f92672>job</span>: <span style=color:#e6db74>&#34;drain-node&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>description</span>: <span style=color:#e6db74>&#34;Drain node for maintenance&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>resources</span>:
+</span></span><span style=display:flex><span>        - <span style=color:#f92672>apiGroups</span>: [<span style=color:#e6db74>&#34;&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>resources</span>: [<span style=color:#e6db74>&#34;nodes&#34;</span>]
+</span></span><span style=display:flex><span>          <span style=color:#f92672>verbs</span>: [<span style=color:#e6db74>&#34;patch&#34;</span>, <span style=color:#e6db74>&#34;update&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>namespaces</span>: [<span style=color:#e6db74>&#34;*&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>constraints</span>:
+</span></span><span style=display:flex><span>        <span style=color:#f92672>excludeCriticalNodes</span>: <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>        <span style=color:#f92672>maxPerWeek</span>: <span style=color:#ae81ff>2</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>riskTier</span>: <span style=color:#e6db74>&#34;high&#34;</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>requiresApproval</span>: <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>      <span style=color:#f92672>approvers</span>: [<span style=color:#e6db74>&#34;oncall-platform@company.com&#34;</span>, <span style=color:#e6db74>&#34;manager-platform@company.com&#34;</span>]
+</span></span><span style=display:flex><span>      <span style=color:#f92672>gate</span>: <span style=color:#e6db74>&#34;two-person-rule&#34;</span></span></span></code></pre></div></div><hr><h2 id=conflict-resolution-cost-agent-vs-reliability-agent>Conflict Resolution: Cost Agent vs Reliability Agent</h2><blockquote><p>&ldquo;Consider a conflict between a cost agent reducing spare capacity and a reliability agent adding it back to protect latency. Each can satisfy its own objective while triggering the other repeatedly.&rdquo; — Forbes Tech Council 2027</p></blockquote><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><pre tabindex=0><code class=language-mermaid data-lang=mermaid>sequenceDiagram
+    participant CA as Cost Agent&lt;br/&gt;(sre-agent-cost-optimizer)
+    participant RA as Reliability Agent&lt;br/&gt;(sre-agent-reliability)
+    participant CRE as Conflict Resolution Engine
+    participant SHV as Shared Health View
+    participant DM as Dependency Map
+    participant CL as Change Log
+    participant K8s as Kubernetes API
+    
+    CA-&gt;&gt;CRE: Request: scale down deployment (job=resize-hpa, save $)
+    CRE-&gt;&gt;SHV: Query: error_budget, latency_p99, saturation
+    CRE-&gt;&gt;DM: Query: deployment dependencies
+    CRE-&gt;&gt;CL: Query: recent changes (last 30min)
+    SHV--&gt;&gt;CRE: error_budget=60%, latency=normal, saturation=35%
+    DM--&gt;&gt;CRE: deployment → db-primary, redis, message-queue
+    CL--&gt;&gt;CRE: no recent deploys
+    CRE-&gt;&gt;CRE: EVALUATE: budget healthy, no deploys, low risk
+    CRE-&gt;&gt;CA: APPROVED (low risk, budget healthy)
+    CA-&gt;&gt;K8s: Execute scale down (replicas 20→10)
+    
+    Note over RA: LATENCY SPIKE DETECTED (t+2min)
+    
+    RA-&gt;&gt;CRE: Detect: latency_p99 ↑ 300%, error_budget burn ↑
+    CRE-&gt;&gt;SHV: Query: error_budget=35%, latency=critical
+    CRE-&gt;&gt;CRE: CONFLICT: Cost Agent action caused reliability degradation
+    CRE-&gt;&gt;CRE: RESOLUTION RULE: reliability &gt; cost when budget &lt; 50%
+    CRE-&gt;&gt;CA: DENY further cost actions (budget critical)
+    CRE-&gt;&gt;RA: AUTO-APPROVE scale up (pre-authorized, job=resize-hpa)
+    RA-&gt;&gt;K8s: Execute scale up (replicas 10→25)
+    CRE-&gt;&gt;Audit: Log conflict, resolution, agents, outcome</code></pre></div><hr><h2 id=policy-as-code-opa--kyverno--cel-2027-stack>Policy-as-Code: OPA + Kyverno + CEL (2027 Stack)</h2><table><thead><tr><th>Camada</th><th>Ferramenta</th><th>Uso 2027</th></tr></thead><tbody><tr><td><strong>Admission Control</strong></td><td>OPA/Gatekeeper</td><td>Real-time deny/allow na API server</td></tr><tr><td><strong>Validating/Mutating</strong></td><td>Kyverno</td><td>Policy-as-code declarativo, mutação de recursos</td></tr><tr><td><strong>Native K8s</strong></td><td>CEL (K8s 1.30+)</td><td>ValidatingAdmissionPolicy — sem webhook externo</td></tr><tr><td><strong>Agent Permissions</strong></td><td>Custom CRD + OPA</td><td>Per-job, per-namespace, risk-tier</td></tr><tr><td><strong>Conflict Resolution</strong></td><td>Custom Controller</td><td>Shared state + priority rules</td></tr><tr><td><strong>Audit</strong></td><td>Cloud Audit Logs + OTel</td><td>Immutable, queryable</td></tr></tbody></table><div class=code-block><button class=code-copy type=button hidden data-copied=Copied aria-label="Copy code to clipboard">
+<span class=code-copy-label aria-hidden=true>Copy</span></button><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-rego data-lang=rego><span style=display:flex><span><span style=color:#75715e># OPA Policy: agent-job-permissions.rego</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>package</span> <span style=color:#a6e22e>sre</span><span style=color:#f92672>.</span><span style=color:#a6e22e>agent</span><span style=color:#f92672>.</span><span style=color:#a6e22e>authorization</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>import</span> <span style=color:#a6e22e>future</span><span style=color:#f92672>.</span><span style=color:#a6e22e>keywords</span><span style=color:#f92672>.</span><span style=color:#66d9ef>in</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>default</span> <span style=color:#a6e22e>allow</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>false</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e># Allow if all conditions met</span>
+</span></span><span style=display:flex><span>allow {
+</span></span><span style=display:flex><span>    <span style=color:#75715e># 1. Valid agent identity</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>valid_agent_identity</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    <span style=color:#75715e># 2. Job permitted for this agent</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>job_permitted</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    <span style=color:#75715e># 3. Namespace permitted</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>namespace_permitted</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    <span style=color:#75715e># 4. Risk tier authorization satisfied</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>risk_tier_authorized</span>
+</span></span><span style=display:flex><span>    
+</span></span><span style=display:flex><span>    <span style=color:#75715e># 5. Constraints satisfied (replica limits, label selectors, etc.)</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>constraints_satisfied</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>valid_agent_identity {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>agent</span><span style=color:#f92672>.</span><span style=color:#a6e22e>spiffe_id</span> <span style=color:#66d9ef>in</span> <span style=color:#a6e22e>permitted_agents</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>job_permitted {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>job</span> <span style=color:#66d9ef>in</span> <span style=color:#a6e22e>permitted_jobs</span>[<span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>agent</span><span style=color:#f92672>.</span><span style=color:#a6e22e>spiffe_id</span>]
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>namespace_permitted {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>namespace</span> <span style=color:#66d9ef>in</span> <span style=color:#a6e22e>permitted_namespaces</span>[<span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>agent</span><span style=color:#f92672>.</span><span style=color:#a6e22e>spiffe_id</span>][<span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>job</span>]
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>risk_tier_authorized {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>risk_tier</span> <span style=color:#f92672>==</span> <span style=color:#e6db74>&#34;low&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>auto_approved</span> <span style=color:#f92672>==</span> <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>risk_tier_authorized {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>risk_tier</span> <span style=color:#f92672>==</span> <span style=color:#e6db74>&#34;medium&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>approval_token</span> <span style=color:#f92672>!=</span> <span style=color:#e6db74>&#34;&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>approver</span> <span style=color:#66d9ef>in</span> <span style=color:#a6e22e>approvers</span>[<span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>job</span>]
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>risk_tier_authorized {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>risk_tier</span> <span style=color:#f92672>==</span> <span style=color:#e6db74>&#34;high&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>approval_token</span> <span style=color:#f92672>!=</span> <span style=color:#e6db74>&#34;&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>count</span>(<span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>approvers</span>) <span style=color:#f92672>&gt;=</span> <span style=color:#ae81ff>2</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>all</span>(<span style=color:#a6e22e>a</span> <span style=color:#66d9ef>in</span> <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>approvers</span> { <span style=color:#a6e22e>a</span> <span style=color:#66d9ef>in</span> <span style=color:#a6e22e>approvers</span>[<span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>job</span>] })
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>risk_tier_authorized <span style=color:#f92672>=</span> <span style=color:#66d9ef>false</span> {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>risk_tier</span> <span style=color:#f92672>==</span> <span style=color:#e6db74>&#34;critical&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e># Constraints validation (example: replica limits)</span>
+</span></span><span style=display:flex><span>constraints_satisfied {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>job</span> <span style=color:#f92672>==</span> <span style=color:#e6db74>&#34;resize-hpa&#34;</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>new_replicas</span> <span style=color:#f92672>&gt;=</span> <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>constraints</span><span style=color:#f92672>.</span><span style=color:#a6e22e>minReplicas</span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>request</span><span style=color:#f92672>.</span><span style=color:#a6e22e>new_replicas</span> <span style=color:#f92672>&lt;=</span> <span style=color:#a6e22e>input</span><span style=color:#f92672>.</span><span style=color:#a6e22e>constraints</span><span style=color:#f92672>.</span><span style=color:#a6e22e>maxReplicas</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e># Permitted agents (from AgentIdentity CRDs)</span>
+</span></span><span style=display:flex><span>permitted_agents <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;spiffe://cluster.local/ns/sre-system/sa/sre-agent-payment-prod&#34;</span><span style=color:#f92672>,</span>
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;spiffe://cluster.local/ns/sre-system/sa/sre-agent-cost-optimizer&#34;</span><span style=color:#f92672>,</span>
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;spiffe://cluster.local/ns/sre-system/sa/sre-agent-reliability&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>permitted_jobs[<span style=color:#e6db74>&#34;spiffe://cluster.local/ns/sre-system/sa/sre-agent-payment-prod&#34;</span>] <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;resize-hpa&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;restart-pod&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;apply-config-patch&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>permitted_jobs[<span style=color:#e6db74>&#34;spiffe://cluster.local/ns/sre-system/sa/sre-agent-cost-optimizer&#34;</span>] <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;resize-hpa&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;stop-environment&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;resize-pvc&#34;</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>permitted_jobs[<span style=color:#e6db74>&#34;spiffe://cluster.local/ns/sre-system/sa/sre-agent-reliability&#34;</span>] <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>    <span style=color:#e6db74>&#34;resize-hpa&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;restart-pod&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;failover-database&#34;</span><span style=color:#f92672>,</span> <span style=color:#e6db74>&#34;drain-node&#34;</span>
+</span></span><span style=display:flex><span>}</span></span></code></pre></div></div><hr><h2 id=ferramentas-2027-para-devsecops-de-agents>Ferramentas 2027 para DevSecOps de Agents</h2><table><thead><tr><th>Camada</th><th>Ferramentas</th><th>Status</th></tr></thead><tbody><tr><td><strong>Workload Identity</strong></td><td>SPIFFE/SPIRE, cert-manager, ISTIO mTLS, AWS IAM Roles for SA</td><td>Production-ready</td></tr><tr><td><strong>Agent Registry</strong></td><td>Custom CRD (Kubebuilder), Backstage Software Catalog, Port, Cortex</td><td>Emerging</td></tr><tr><td><strong>Policy Engine</strong></td><td>OPA/Gatekeeper, Kyverno, CEL (K8s 1.30+), ValidatingAdmissionPolicy</td><td>Production-ready</td></tr><tr><td><strong>Conflict Resolution</strong></td><td>Custom Controller, Keptn, Argo Events</td><td>Early adoption</td></tr><tr><td><strong>Audit Trail</strong></td><td>Cloud Audit Logs, OpenTelemetry + SigNoz/Loki (immutable), Falco</td><td>Production-ready</td></tr><tr><td><strong>Approval Gates</strong></td><td>Backstage plugins, custom admission webhooks, Argo CD notifications</td><td>Custom</td></tr></tbody></table><hr><h2 id=checklist-de-implementação>Checklist de Implementação</h2><ul><li><input disabled type=checkbox> <strong>SPIFFE/SPIRE</strong> deployado (ou cloud equivalent) para agent identities</li><li><input disabled type=checkbox> <strong>AgentIdentity CRD</strong> + controller para registry</li><li><input disabled type=checkbox> <strong>AgentPermissions CRD</strong> por agent + job + namespace + risk tier</li><li><input disabled type=checkbox> <strong>OPA/Gatekeeper</strong> policies para admission control</li><li><input disabled type=checkbox> <strong>Kyverno</strong> para mutating/validating policies declarativas</li><li><input disabled type=checkbox> <strong>CEL ValidatingAdmissionPolicy</strong> (K8s 1.30+) para native validation</li><li><input disabled type=checkbox> <strong>Conflict Resolution Engine</strong> custom controller com shared state</li><li><input disabled type=checkbox> <strong>Priority Rules</strong> codificados: reliability > cost > performance</li><li><input disabled type=checkbox> <strong>System-of-Record Audit Log</strong> imutável (Cloud Audit + OTel immutable)</li><li><input disabled type=checkbox> <strong>Decision Log Schema</strong> obrigatório: what/why/confidence/alternatives/rollback</li><li><input disabled type=checkbox> <strong>Approval Gates</strong> por risk tier (auto/approval/2-person)</li><li><input disabled type=checkbox> <strong>Rollback Externo Validado</strong> pré-ação (Argo Rollouts/Flagger)</li></ul><hr><h2 id=próximo-post-caos-programático-2027-failure-domain-modeling--automação-no-cicd--gartner-resilience-engineering-maduro-reproducible-experiments--automated-canaries>Próximo Post: <strong>Caos Programático 2027: Failure Domain Modeling + Automação no CI/CD</strong> — Gartner: resilience engineering maduro; reproducible experiments + automated canaries.</h2><hr><h2 id=monetização>Monetização</h2><ul><li><strong>OPA/Gatekeeper</strong> — Open source (sem afiliado, mas essencial)</li><li><strong>Kyverno</strong> — Open source (sem afiliado)</li><li><strong>SPIFFE/SPIRE</strong> — Open source (sem afiliado)</li><li><strong>SigNoz</strong> — Audit trail imutável + OTel: <code>[seu-link-afiliado]</code></li><li><strong>Cilium Enterprise</strong> — Dependency map + eBPF: <code>[seu-link-afiliado]</code></li><li><strong>Apoie o blog</strong> → <a href=https://ko-fi.com/seuusuario>Ko-fi</a> | <a href=https://picpay.me/seuusuario>PicPay</a></li></ul><ul class=pa0></ul><ul class=pa0><li class="list di"><a href=/devops-sre-blog/tags/devsecops/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">DevSecOps</a></li><li class="list di"><a href=/devops-sre-blog/tags/ai-agents/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">AI Agents</a></li><li class="list di"><a href=/devops-sre-blog/tags/policy-as-code/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Policy as Code</a></li><li class="list di"><a href=/devops-sre-blog/tags/zero-trust/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Zero Trust</a></li><li class="list di"><a href=/devops-sre-blog/tags/agent-identity/ class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Agent Identity</a></li></ul></div><aside class="w-30-l mt6-l"><div class="bg-light-gray pa3 nested-list-reset nested-copy-line-height nested-links"><p class="f5 b mb3">Related</p><ul class="pa0 list"><li class=mb2><a href=/devops-sre-blog/posts/governanca-ai-agents-identidade-propria/>Governança de AI Agents: Identidade Própria, Não Emprestada do Criador</a></li><li class=mb2><a href=/devops-sre-blog/posts/slos-para-ai-agents/>SLOs para AI Agents: Reliability Vira Métrica de Promoção de Autonomia</a></li><li class=mb2><a href=/devops-sre-blog/posts/observabilidade-zero-pane-of-glass/>Observabilidade 'Zero Pane of Glass': Agents Não Usam Dashboards</a></li><li class=mb2><a href=/devops-sre-blog/posts/sre-autonomo-nativo-kubernetes/>SRE Autônomo Nativo em Kubernetes: Por Que Agents Genéricos Falham</a></li><li class=mb2><a href=/devops-sre-blog/posts/ai-agents-producao-fim-human-in-the-loop/>AI Agents em Produção: O Fim do Human-in-the-Loop para Reparos de Baixo Risco</a></li></ul></div></aside></article></main><footer class="bg-black bottom-0 w-100 pa3" role=contentinfo><div class="flex flex-wrap justify-between"><a class="f4 fw4 hover-white white-70 dib pv2 ph3 no-underline" href=https://wbsilva.github.io/devops-sre-blog/>&copy; Blog DevOps/SRE 2027</a><div class="ph3 ph0-ns"><div class=ananke-socials></div></div></div></footer></body></html>
