@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" width="900" height="550">
+  <defs>
+    <linearGradient id="normalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8e6c9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a5d6a7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="leakGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffcdd2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef9a9a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="550" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Memory Leak Detection: Post-GC + Deploy Context = 15min Warning</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">Standard alert (90% heap): 0-5min warning | Post-GC + Deploy Context: 15min warning (Lab 2027)</text>
+  
+  <!-- TIMELINE COMPARISON -->
+  <text x="450" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Timeline: Standard Monitor vs Remediation-First Agent</text>
+  
+  <!-- Standard Monitor Timeline -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="105" width="400" height="200" rx="16" fill="url(#leakGrad)" stroke="#c62828" stroke-width="3"/>
+    <text x="230" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#c62828">📊 STANDARD MONITOR (Heap Used %)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#5a1a1a">
+    <text x="50" y="170">t=0: Deploy v2.3.1 (new query pattern)</text>
+    <text x="50" y="190">t=0-30min: Heap grows (warmup + leak) — INDISTINGUÍVEL</text>
+    <text x="50" y="210">t=30min: Alert at 90% heap → 🚨 ALERT FIRES</text>
+    <text x="50" y="230">t=30-35min: 0-5 MINUTES until OOM crash</text>
+    <text x="50" y="250">t=35min: 💥 CRASH (OOM Kill)</text>
+    <text x="50" y="270">t=35min+: Human paged, investigates, rollbacks</text>
+    <text x="50" y="290">❌ PROBLEM: Warmup = leak? False positives o dia todo</text>
+  </g>
+  
+  <!-- Remediation-First Agent Timeline -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="105" width="400" height="200" rx="16" fill="url(#normalGrad)" stroke="#2e7d32" stroke-width="3"/>
+    <text x="670" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#2e7d32">🤖 REMEDIATION-FIRST AGENT (Post-GC + Context)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="490" y="170">t=0: Deploy v2.3.1 (ChangeLog captured)</text>
+    <text x="490" y="190">t=GC cycle: Post-GC memory 78% → baseline captured</text>
+    <text x="490" y="210">t=+15min: Post-GC memory 85% ⬆️ (+7% in 15min)</text>
+    <text x="490" y="230">t=+20min: Agent correlates: post-GC drift + v2.3.1 deploy</text>
+    <text x="490" y="250">t=+22min: CAUSAL: v2.3.1 query pattern → object retention</text>
+    <text x="490" y="270">t=+23min: Predicted crash: 15min (vs 0-5min)</text>
+    <text x="490" y="290">t=+23min: Auto-rollback v2.3.1 → v2.2.0 EXECUTED</text>
+    <text x="490" y="310">✅ CRASH PREVENTED • Human notified post-fact</text>
+  </g>
+  
+  <!-- WHY POST-GC MATTERS -->
+  <text x="450" y="345" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Por Que Post-GC Memory (Não Heap Used) É O Segredo</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="360" width="400" height="160" rx="12" fill="url(#leakGrad)" stroke="#c62828" stroke-width="2"/>
+    <text x="230" y="385" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#c62828">❌ HEAP USED % (Standard)</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#5a1a1a">
+    <text x="50" y="410">• Sobe no warmup (normal)</text>
+    <text x="50" y="430">• Sobe no leak (problema)</text>
+    <text x="50" y="450">• Sobe em batch processing (normal)</text>
+    <text x="50" y="470">• Sobe em cache warming (normal)</text>
+    <text x="50" y="490">🤷 INDISTINGUÍVEL → Alert fatigue</text>
+  </g>
+  
+  <g filter="url(#shadow)">
+    <rect x="470" y="360" width="400" height="160" rx="12" fill="url(#normalGrad)" stroke="#2e7d32" stroke-width="2"/>
+    <text x="670" y="385" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2e7d32">✅ POST-GC MEMORY % (Agent)</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="490" y="410">• GC limpa objetos temporários</text>
+    <text x="490" y="430">• Sobram SÓ objetos retidos (leak real)</text>
+    <text x="490" y="450">• Baseline estável em serviço saudável</text>
+    <text x="490" y="470">• Drift = leak real com alta confiança</text>
+    <text x="490" y="490">🎯 SEPARA leak de variação normal</text>
+  </g>
+  
+  <!-- DEPLOY CONTEXT -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="530" width="600" height="50" rx="10" fill="url(#agentGrad)" stroke="#1565c0" stroke-width="2"/>
+    <text x="450" y="560" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1565c0">🔑 DEPLOY CONTEXT: v2.3.1 deployed 2h ago → new query pattern → object retention → LEAK CONFIRMED</text>
+  </g>
+</svg>

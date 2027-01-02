@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="idpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fff8e1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffecb3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="toolGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f3e5f5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e1bee7;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="600" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Platform Engineering 2027: IDP Landscape & Golden Path</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">"The decisive value lies not in the portal UI but in the Golden Path" — Dev.to 2027</text>
+  
+  <!-- NOT IDP vs YES IDP -->
+  <text x="450" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">O Que É (e Não É) IDP em 2027</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="105" width="400" height="160" rx="16" fill="#ffebee" stroke="#c62828" stroke-width="3"/>
+    <text x="230" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#c62828">❌ NÃO É IDP</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#5a1a1a">
+    <text x="50" y="170">• Portal bonito sem self-service real</text>
+    <text x="50" y="195">• Ticket queue disfarçado de plataforma</text>
+    <text x="50" y="220">• Catalog só de documentação estática</text>
+    <text x="50" y="245">• Platform team = "faça por mim" (hero team)</text>
+  </g>
+  
+  <g filter="url(#shadow)">
+    <rect x="470" y="105" width="400" height="160" rx="16" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+    <text x="670" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#2e7d32">✅ IDP REAL 2027</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#1a5a1a">
+    <text x="490" y="170">• Golden Path: 1 template → repo+pipeline+staging+obs</text>
+    <text x="490" y="195">• Self-service infra real (Crossplane/Operators)</text>
+    <text x="490" y="220">• Developer autonomy + guardrails (scorecards)</text>
+    <text x="490" y="245">• Platform team = product team para devs</text>
+  </g>
+  
+  <!-- GOLDEN PATH FLOW -->
+  <text x="450" y="295" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a2e">Golden Path: 1 Template → Tudo Pronto (< 5 min)</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="310" width="840" height="180" rx="16" fill="url(#goldGrad)" stroke="#ef6c00" stroke-width="3"/>
+    <text x="450" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ef6c00">🛤️ GOLDEN PATH FLOW</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#6a3a00">
+    <text x="50" y="370">Developer                    IDP (Backstage/Port)                    GitHub/GitLab                    CI/CD                    Kubernetes                    Observability</text>
+    <text x="50" y="390">    │                            │                            │                            │                            │                            │</text>
+    <text x="50" y="410">    ├─▶ "Create service"        │                            │                            │                            │</text>
+    <text x="50" y="430">    │                       ├─▶ Select template                  │                            │                            │</text>
+    <text x="50" y="450">    │                       ├─▶ Create repo + branch protection  │                            │</text>
+    <text x="50" y="470">    │                       ├─▶ Provision pipeline               │                            │</text>
+    <text x="50" y="490">    │                       ├─▶ Create staging namespace         │                            │</text>
+    <text x="50" y="510">    │                       ├─▶ Provision dashboards + alerts    │                            │</text>
+    <text x="50" y="530">    │                       ├─▶ Register in catalog              │                            │</text>
+    <text x="50" y="550">    │                       ◀─── ✅ Ready! (repo URL)            │                            │</text>
+    <text x="50" y="570">    │                            │                            │                            │                            │</text>
+    <text x="50" y="590">Tempo total: < 5 min    │                            │                            │                            │</text>
+    <text x="50" y="610">Tickets eliminados: 4 (repo, pipeline, namespace, dashboards)</text>
+  </g>
+</svg>

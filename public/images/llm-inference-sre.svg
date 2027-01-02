@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="llmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f3e5f5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e1bee7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="vllmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="sloGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fff3e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffe0b2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="costGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8e6c9;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="600" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">SRE para Inferência LLM 2027: Stack, SLOs, GPU Scheduling, Token Economics</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">CNCF 2027: 66% orgs rodam GenAI no K8s; custo de inferência = novo SLO</text>
+  
+  <!-- TRADITIONAL vs LLM -->
+  <text x="450" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Workloads Tradicionais vs LLM Inference</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="105" width="400" height="160" rx="16" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+    <text x="230" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1565c0">📦 TRADICIONAL (Stateless)</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#0d3a8a">
+    <text x="50" y="165">• Request → Process → Response</text>
+    <text x="50" y="185">• CPU/Memory scaling linear</text>
+    <text x="50" y="205">• Cache: Redis/Memcached</text>
+    <text x="50" y="225">• SLO: latency p99, error rate</text>
+    <text x="50" y="245">• Cost: CPU-hours</text>
+  </g>
+  
+  <g filter="url(#shadow)">
+    <rect x="470" y="105" width="400" height="160" rx="16" fill="url(#llmGrad)" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="670" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#6a1b9a">🧠 LLM INFERENCE (Stateful + Expensive)</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#4a107a">
+    <text x="490" y="165">• Request → KV Cache → Model → Response</text>
+    <text x="490" y="185">• GPU scaling: non-linear, memory-bound</text>
+    <text x="490" y="205">• Cache: KV Cache (GPU memory, huge)</text>
+    <text x="490" y="225">• SLO: TTFT, TPOT, cost/1k tokens, GPU util</text>
+    <text x="490" y="245">• Cost: GPU-hours + token economics</text>
+  </g>
+  
+  <!-- SLOs TABLE -->
+  <text x="450" y="295" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Novos SLOs para LLM Inference 2027</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="310" width="420" height="260" rx="12" fill="url(#sloGrad)" stroke="#ef6c00" stroke-width="2"/>
+    <text x="240" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ef6c00">📊 SLOs LLM INFERENCE (Targets 2027)</text>
+  </g>
+  <g font-family="monospace, monospace" font-size="10" fill="#6a3a00">
+    <text x="50" y="370">┌─────────────────────┬──────────────┬────────────────────┐</text>
+    <text x="50" y="388">│ SLO                 │ Target 2027  │ Why                │</text>
+    <text x="50" y="406">├─────────────────────┼──────────────┼────────────────────┤</text>
+    <text x="50" y="424">│ TTFT (p99)          │ < 500ms      │ Streaming UX       │</text>
+    <text x="50" y="442">│ TPOT (p99)          │ < 50ms       │ Perceived throughput│</text>
+    <text x="50" y="460">│ E2E Latency (p99)   │ < 5s (chat)  │ SLA contract       │</text>
+    <text x="50" y="478">│ Cost/1k tokens      │ <$0.005 (7B) │ Unit economics     │</text>
+    <text x="50" y="496">│ GPU Utilization     │ > 50% (inf)  │ ROI hardware       │</text>
+    <text x="50" y="514">│ KV Cache Hit Rate   │ > 80%        │ Latency + cost     │</text>
+    <text x="50" y="532">│ OOM Rate            │ < 0.1%       │ Reliability        │</text>
+    <text x="50" y="550">└─────────────────────┴──────────────┴────────────────────┘</text>
+  </g>
+  
+  <!-- VLLM FEATURES -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="310" width="400" height="260" rx="12" fill="url(#vllmGrad)" stroke="#1565c0" stroke-width="2"/>
+    <text x="670" y="340" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1565c0">⚡ vLLM FEATURES QUE MUDAM O JOGO</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#0d3a8a">
+    <text x="490" y="370">• PagedAttention: KV cache em blocos</text>
+    <text x="490" y="390">  → elimina fragmentação</text>
+    <text x="490" y="410">• Continuous Batching: 2-5x throughput</text>
+    <text x="490" y="430">• Prefix Caching: 80%+ hit rate</text>
+    <text x="490" y="450">  → TTFT drasticamente menor</text>
+    <text x="490" y="470">• Chunked Pre-fill: fairness + latency</text>
+    <text x="490" y="490">• Speculative Decoding: 2-3x speedup</text>
+    <text x="490" y="510">• Quantization FP8/INT4: quality OK</text>
+  </g>
+  
+  <!-- TOKEN ECONOMICS -->
+  <text x="450" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Token Economics: Cost per 1k Tokens como SLO</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="615" width="420" height="220" rx="12" fill="url(#costGrad)" stroke="#2e7d32" stroke-width="2"/>
+    <text x="240" y="645" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2e7d32">💰 TOKEN ECONOMICS 2027</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="50" y="675">Cost Breakdown per 1k Tokens:</text>
+    <text x="50" y="695">  GPU Compute: ~60%</text>
+    <text x="50" y="715">  GPU Memory (KV Cache): ~20%</text>
+    <text x="50" y="735">  CPU/Orchestration: ~10%</text>
+    <text x="50" y="755">  Network/Storage: ~5%</text>
+    <text x="50" y="775">  Overhead: ~5%</text>
+    <text x="50" y="795">Optimization Levers:</text>
+    <text x="50" y="815">  FP8/INT4 quant: 2-4x throughput</text>
+    <text x="50" y="835">  Speculative Decoding: 2-3x speedup</text>
+    <text x="50" y="855">  Prefix Caching: 80% hit rate</text>
+    <text x="50" y="875">  Continuous Batching: 2-5x throughput</text>
+    <text x="50" y="895">  KV Cache Offload: GPU→CPU/NVMe</text>
+    <text x="50" y="915">Targets: 7B <$0.005, 70B <$0.02/1k tok</text>
+  </g>
+  
+  <!-- CHAOS -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="615" width="400" height="220" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+    <text x="670" y="645" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#c62828">🧪 CHAOS ENGINEERING PARA LLM</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#5a1a1a">
+    <text x="490" y="675">• GPU Straggler: 1 GPU slow → 7% throughput</text>
+    <text x="490" y="695">• KV Cache Eviction: forced → TTFT spike</text>
+    <text x="490" y="715">• Prompt Injection: safety filter test</text>
+    <text x="490" y="735">• Model Drift: accuracy drop → canary</text>
+    <text x="490" y="755">• Token Budget Exhaustion: cost spike</text>
+    <text x="490" y="775">• GPU OOM: memory leak → graceful degrade</text>
+    <text x="490" y="795">Detection: DCGM + vLLM metrics + SLO burn</text>
+    <text x="490" y="815">Remediation: reschedule, cache clear, fallback</text>
+  </g>
+</svg>

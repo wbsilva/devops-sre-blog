@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="auditGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="conflictGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fff3e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffe0b2;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="500" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Agent Audit Trail & Conflict Resolution (2027)</text>
+  
+  <!-- AUDIT LOG ENTRY -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="70" width="420" height="400" rx="16" fill="url(#auditGrad)" stroke="#1565c0" stroke-width="3"/>
+    <text x="240" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1565c0">📋 DECISION LOG ENTRY (Immutable)</text>
+  </g>
+  
+  <g font-family="monospace, monospace" font-size="11" fill="#0d3a8a">
+    <text x="50" y="140">{</text>
+    <text x="70" y="160">  "timestamp": "2027-01-25T14:32:17.453Z",</text>
+    <text x="70" y="180">  "agent_id": "sre-agent-payment-prod",</text>
+    <text x="70" y="200">  "agent_spiffe": "spiffe://cluster.local/ns/sre-system/sa/sre-agent-payment-prod",</text>
+    <text x="70" y="220">  "action": {</text>
+    <text x="90" y="240">    "job": "resize-hpa",</text>
+    <text x="90" y="260">    "resource": "deployment/payment-api",</text>
+    <text x="90" y="280">    "namespace": "payment-prod",</text>
+    <text x="90" y="300">    "change": "replicas: 10 → 25"</text>
+    <text x="70" y="320">  },</text>
+    <text x="70" y="340">  "observation": {</text>
+    <text x="90" y="360">    "drift_detected": true,</text>
+    <text x="90" y="380">    "latency_p99": "580ms (baseline: 120ms)",</text>
+    <text x="90" y="400">    "error_budget_burn": "45%/hr"</text>
+    <text x="70" y="420">  },</text>
+    <text x="70" y="440">  "reasoning": {</text>
+    <text x="90" y="460">    "root_cause": "db connection pool exhaustion",</text>
+    <text x="90" y="480">    "confidence": 0.94,</text>
+    <text x="90" y="500">    "alternatives_considered": ["restart-pod", "scale-read-replicas"],</text>
+    <text x="90" y="520">    "why_chosen": "scale-up addresses root cause directly"</text>
+    <text x="70" y="540">  },</text>
+    <text x="70" y="560">  "rollback_path": {</text>
+    <text x="90" y="580">    "validated": true,</text>
+    <text x="90" y="600">    "method": "argo-rollouts-canary",</text>
+    <text x="90" y="620">    "eta_seconds": 30</text>
+    <text x="70" y="640">  },</text>
+    <text x="70" y="660">  "approval": {</text>
+    <text x="90" y="680">    "risk_tier": "low",</text>
+    <text x="90" y="700">    "auto_approved": true,</text>
+    <text x="90" y="720">    "gate": "pre-authorized-low-risk"</text>
+    <text x="70" y="740">  }</text>
+    <text x="50" y="760">}</text>
+  </g>
+  
+  <!-- CONFLICT RESOLUTION -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="70" width="400" height="400" rx="16" fill="url(#conflictGrad)" stroke="#ef6c00" stroke-width="3"/>
+    <text x="670" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ef6c00">⚔️ CONFLICT RESOLUTION: Cost vs Reliability</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#6a3a00">
+    <text x="490" y="145">📊 SCENARIO: Cost Agent quer scale down (save $)</text>
+    <text x="490" y="170">📊 Reliability Agent detecta latency spike</text>
+    <text x="490" y="195">🤝 SHARED STATE (Control Plane):</text>
+    <text x="510" y="220">  • error_budget: 60% → 35% (burning fast)</text>
+    <text x="510" y="245">  • latency_p99: normal → 300% ↑</text>
+    <text x="510" y="270">  • dependency_map: payment-api → db-primary</text>
+    <text x="490" y="295">⚖️ RESOLUTION RULE: reliability > cost when budget < 50%</text>
+    <text x="490" y="320">🎯 DECISION:</text>
+    <text x="510" y="345">  → DENY Cost Agent further actions</text>
+    <text x="510" y="370">  → AUTO-APPROVE Reliability Agent scale up</text>
+    <text x="510" y="395">  → LOG conflict + resolution to audit trail</text>
+    <text x="490" y="420">🔄 RESULT: Replicas 10 → 25 (reliability wins)</text>
+    <text x="490" y="445">💰 Cost Agent re-enabled when budget > 70%</text>
+  </g>
+  
+  <!-- RISK TIER GATES -->
+  <text x="450" y="520" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Approval Gates por Risk Tier (2027 Standard)</text>
+  
+  <g font-family="system-ui, sans-serif" font-size="12">
+    <!-- Low -->
+    <rect x="30" y="535" width="200" height="120" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" filter="url(#shadow)"/>
+    <text x="130" y="560" text-anchor="middle" font-weight="700" fill="#2e7d32">LOW RISK</text>
+    <text x="130" y="580" text-anchor="middle" font-size="11" fill="#1a5a1a">restart pod (stateless)</text>
+    <text x="130" y="600" text-anchor="middle" font-size="11" fill="#1a5a1a">resize HPA (within limits)</text>
+    <text x="130" y="620" text-anchor="middle" font-size="11" fill="#1a5a1a">✅ AUTO-APPROVED</text>
+    <text x="130" y="640" text-anchor="middle" font-size="11" fill="#1a5a1a">Pre-authorized</text>
+    
+    <!-- Medium -->
+    <rect x="250" y="535" width="200" height="120" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" filter="url(#shadow)"/>
+    <text x="350" y="560" text-anchor="middle" font-weight="700" fill="#ef6c00">MEDIUM RISK</text>
+    <text x="350" y="580" text-anchor="middle" font-size="11" fill="#6a3a00">config patch</text>
+    <text x="350" y="600" text-anchor="middle" font-size="11" fill="#6a3a00">drain node (non-critical)</text>
+    <text x="350" y="620" text-anchor="middle" font-size="11" fill="#6a3a00">👤 APPROVAL REQUIRED</text>
+    <text x="350" y="640" text-anchor="middle" font-size="11" fill="#6a3a00">Team lead + audit log</text>
+    
+    <!-- High -->
+    <rect x="470" y="535" width="200" height="120" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2" filter="url(#shadow)"/>
+    <text x="570" y="560" text-anchor="middle" font-weight="700" fill="#c62828">HIGH RISK</text>
+    <text x="570" y="580" text-anchor="middle" font-size="11" fill="#5a1a1a">failover DB primary</text>
+    <text x="570" y="600" text-anchor="middle" font-size="11" fill="#5a1a1a">change network policy</text>
+    <text x="570" y="620" text-anchor="middle" font-size="11" fill="#5a1a1a">🔒 HUMAN-IN-LOOP</text>
+    <text x="570" y="640" text-anchor="middle" font-size="11" fill="#5a1a1a">On-call + manager approval</text>
+    
+    <!-- Critical -->
+    <rect x="690" y="535" width="200" height="120" rx="10" fill="#fce4ec" stroke="#ad1457" stroke-width="2" filter="url(#shadow)"/>
+    <text x="790" y="560" text-anchor="middle" font-weight="700" fill="#ad1457">CRITICAL</text>
+    <text x="790" y="580" text-anchor="middle" font-size="11" fill="#7a0a3a">delete namespace</text>
+    <text x="790" y="600" text-anchor="middle" font-size="11" fill="#7a0a3a">modify RBAC cluster-wide</text>
+    <text x="790" y="620" text-anchor="middle" font-size="11" fill="#7a0a3a">🚫 AGENT NEVER</text>
+    <text x="790" y="640" text-anchor="middle" font-size="11" fill="#7a0a3a">Human only + 2-person rule</text>
+  </g>
+</svg>

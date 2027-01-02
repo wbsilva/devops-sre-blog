@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="beforeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffcdd2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef9a9a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="afterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8e6c9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a5d6a7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="ebpfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f3e5f5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e1bee7;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="500" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Zero-Touch Instrumentation: Antes vs Depois (2027)</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">OTel SDK once → Collector → Backend swap. eBPF: kernel-level auto-instrumentation.</text>
+  
+  <!-- BEFORE -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="80" width="400" height="180" rx="16" fill="url(#beforeGrad)" stroke="#c62828" stroke-width="3"/>
+    <text x="230" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#c62828">❌ ANTES (2025): Manual + Vendor Lock-in</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#5a1a1a">
+    <text x="50" y="145">📝 Code: import datadog.SDK</text>
+    <text x="50" y="170">📝 Code: import newrelic.SDK</text>
+    <text x="50" y="195">📝 Code: import dynatrace.SDK</text>
+    <text x="50" y="220">🔧 Kernel: CEGO (zero visibility)</text>
+    <text x="50" y="245">🔄 Switch backend = REWRITE CODE</text>
+    <text x="50" y="270">💰 Bill: $$$$$ (vendor pricing)</text>
+  </g>
+  
+  <!-- AFTER -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="80" width="400" height="180" rx="16" fill="url(#afterGrad)" stroke="#2e7d32" stroke-width="3"/>
+    <text x="670" y="115" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#2e7d32">✅ DEPOIS (2027): OTel Once + eBPF Auto</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#1a5a1a">
+    <text x="490" y="145">📝 Code: import opentelemetry (ONCE)</text>
+    <text x="490" y="170">🤖 Auto-inst: OTel Java Agent / Beyla / odigos</text>
+    <text x="490" y="195">🔧 Kernel: eBPF (network/fs/process/K8s)</text>
+    <text x="490" y="220">🧠 Collector: tail sampling + rollups</text>
+    <text x="490" y="245">🔄 Switch backend = CONFIG CHANGE</text>
+    <text x="490" y="270">💰 Bill: $ (95% menos in-place)</text>
+  </g>
+  
+  <!-- EBPF AUTO-INSTRUMENTATION -->
+  <text x="450" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a2e">eBPF: O Que Vem "De Graça" (Zero Code Changes)</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="30" y="320" width="270" height=160" rx="12" fill="url(#ebpfGrad)" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="165" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#6a1b9a">🌐 NETWORK</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#4a107a">
+    <text x="50" y="380">• TCP connect/accept/close</text>
+    <text x="50" y="400">• TLS handshake (latency, cert info)</text>
+    <text x="50" y="420">• HTTP/gRPC requests (method, path, status)</text>
+    <text x="50" y="440">• DNS queries (latency, errors)</text>
+    <text x="50" y="460">• Retransmits, congestion</text>
+  </g>
+  
+  <g filter="url(#shadow)">
+    <rect x="315" y="320" width="270" height=160" rx="12" fill="url(#ebpfGrad)" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="450" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#6a1b9a">📁 FILE SYSTEM</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#4a107a">
+    <text x="335" y="380">• open/read/write/fsync latency</text>
+    <text x="335" y="400">• Error codes (ENOENT, EACCES, etc.)</text>
+    <text x="335" y="420">• Throughput (bytes/sec)</text>
+    <text x="335" y="440">• Slow query detection</text>
+  </g>
+  
+  <g filter="url(#shadow)">
+    <rect x="600" y="320" width="270" height=160" rx="12" fill="url(#ebpfGrad)" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="735" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#6a1b9a">⚙️ PROCESS + K8s</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#4a107a">
+    <text x="620" y="380">• exec/fork/exit (container lifecycle)</text>
+    <text x="620" y="400">• CPU time, memory RSS, threads</text>
+    <text x="620" y="420">• OOM kills, CPU throttling</text>
+    <text x="620" y="440">• Pod create/delete/start/stop</text>
+    <text x="620" y="460">• Security: caps/seccomp/fs access</text>
+  </g>
+  
+  <!-- TOOLS -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="500" width="600" height="50" rx="10" fill="#fff8e1" stroke="#f57f17" stroke-width="2"/>
+    <text x="450" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f57f17">🛠️ TOOLS 2027: Cilium/Hubble | Tetragon | Pixie | Odigos | Grafana Beyla | Falco/Tracee</text>
+  </g>
+</svg>

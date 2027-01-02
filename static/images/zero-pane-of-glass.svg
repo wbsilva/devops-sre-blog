@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <linearGradient id="humanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fff3e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffe0b2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8e6c9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="costGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffebee;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffcdd2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="savingsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8e6c9;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="500" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Zero Pane of Glass: Humans vs Agents Consumindo Observabilidade</text>
+  
+  <!-- HUMAN COLUMN -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="70" width="400" height="400" rx="16" fill="url(#humanGrad)" stroke="#ef6c00" stroke-width="3"/>
+    <text x="230" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ef6c00">👤 HUMAN SRE</text>
+    <text x="230" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#8a5a00">Dashboard Hopping (15-30 min)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#5a3a00">
+    <text x="50" y="165">▶ Dashboard 1: Overview Cluster</text>
+    <text x="50" y="188">▶ Click → Dashboard 2: Service Latency</text>
+    <text x="50" y="211">▶ Click → Dashboard 3: Error Rate by SVC</text>
+    <text x="50" y="234">▶ Click → Dashboard 4: Logs (grep...)</text>
+    <text x="50" y="257">▶ Click → Dashboard 5: Traces (Jaeger)</text>
+    <text x="50" y="280">▶ Correlação MENTAL: "Será que foi o deploy?"</text>
+    <text x="50" y="303">▶ Slack: "@oncall viu o deploy do payment-api?"</text>
+    <text x="50" y="326">▶ Runbook: passo 1, passo 2, passo 3...</text>
+    <text x="50" y="349">▶ Ação manual: rollback / scale / restart</text>
+  </g>
+  
+  <rect x="50" y="370" width="310" height="70" rx="10" fill="#fff8e1" stroke="#f57f17" stroke-width="2" filter="url(#shadow)"/>
+  <text x="205" y="392" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f57f17">⏱️ TEMPO MÉDIO: 15-30 MIN</text>
+  <text x="205" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#6a4a00">Custo cognitivo alto • Fadiga de alerta • Erro humano</text>
+  
+  <!-- AGENT COLUMN -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="70" width="400" height="400" rx="16" fill="url(#agentGrad)" stroke="#2e7d32" stroke-width="3"/>
+    <text x="670" y="105" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#2e7d32">🤖 AI AGENT</text>
+    <text x="670" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#1a6a1a">Zero Pane of Glass (<30s)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#1a5a1a">
+    <text x="490" y="165">▶ GET /topology?service=payment-api&depth=3</text>
+    <text x="490" y="188">▶ GET /changes?since=healthy-baseline</text>
+    <text x="490" y="211">▶ QUERY focused(latency, errors, window=15m)</text>
+    <text x="490" y="234">▶ CAUSAL INFERENCE: change.log + topology</text>
+    <text x="490" y="257">▶ ROOT CAUSE: db max_connections 100→200</text>
+    <text x="490" y="280">▶ REMEDIATION PLAN: revert + scale replicas</text>
+    <text x="490" y="303">▶ EXECUTE (auto-remediation + rollback guard)</text>
+    <text x="490" y="326">▶ AUDIT LOG: what, why, confidence, rollback path</text>
+  </g>
+  
+  <rect x="490" y="370" width="310" height="70" rx="10" fill="#e8f5e9" stroke="#66bb6a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="645" y="392" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#2e7d32">⚡ TEMPO MÉDIO: < 30 SEGUNDOS</text>
+  <text x="645" y="412" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">Determinístico • Auditável • Escalável</text>
+  
+  <!-- ARCHITECTURE COMPARISON -->
+  <text x="450" y="455" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1a1a2e">Arquitetura: Centralizada vs Distribuída (In-Place Query)</text>
+  
+  <!-- Old Architecture -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="475" width="400" height="200" rx="12" fill="url(#costGrad)" stroke="#c62828" stroke-width="2"/>
+    <text x="230" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#c62828">❌ TRADICIONAL (Centralizada)</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#5a1a1a">
+    <text x="50" y="525">Apps → Collectors → Kafka/Fluentd → Central Storage ($/GB)</text>
+    <text x="50" y="545">→ Dashboards → Human Analysis → $$$$$ Bill</text>
+    <text x="50" y="565">• Ingestion cost alto • Latência pipeline • Vendor lock-in</text>
+  </g>
+  
+  <!-- New Architecture -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="475" width="400" height="200" rx="12" fill="url(#savingsGrad)" stroke="#2e7d32" stroke-width="2"/>
+    <text x="670" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#2e7d32">✅ ZERO PANE OF GLASS (Distribuída)</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="490" y="525">Apps → OTel+eBPF → Local Query (ClickHouse/Loki/Parquet)</text>
+    <text x="490" y="545">→ Agent API (focused, real-time) → Auto-Remediation</text>
+    <text x="490" y="565">• 95% menos custo • Zero latência pipeline • No vendor lock-in</text>
+  </g>
+  
+  <!-- Key Metric -->
+  <rect x="200" y="690" width="500" height="40" rx="8" fill="#fff8e1" stroke="#f57f17" stroke-width="2" filter="url(#shadow)"/>
+  <text x="450" y="715" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f57f17">💰 LAB 2027: 500 GB/dia → In-place query ≈ 95% MAIS BARATO que plataforma hospedada</text>
+</svg>

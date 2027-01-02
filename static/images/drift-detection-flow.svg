@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="healthyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8e6c9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a5d6a7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="driftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffcdd2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ef9a9a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="agentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e3f2fd;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bbdefb;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="600" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">Drift Detection: Healthy Baseline vs Now (A Pergunta Que Importa)</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">"What changed? That's the drift: what the system looked like when healthy vs now" — Nati Shalom 2027</text>
+  
+  <!-- HEALTHY BASELINE SNAPSHOT -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="80" width="400" height="220" rx="16" fill="url(#healthyGrad)" stroke="#2e7d32" stroke-width="3"/>
+    <text x="230" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#2e7d32">✅ HEALTHY BASELINE SNAPSHOT</text>
+    <text x="230" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">Capturado automaticamente (p50, 24h, exclui deploy windows)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="50" y="160">📊 Topology Map: payment-api → db-primary → redis → mq</text>
+    <text x="50" y="180">📈 Metrics (p50): latency_p99=120ms, error_rate=0.01%</text>
+    <text x="50" y="200">📈 Metrics: saturation=35%, throughput=1200 req/s</text>
+    <text x="50" y="220">🔗 Dependencies: db max_connections=100, redis maxmemory=2gb</text>
+    <text x="50" y="240">📦 Versions: payment-api v2.2.0, db 14.5, redis 7.2</text>
+    <text x="50" y="260">☸️ K8s: HPA min=3 max=20, PDB min-available=2</text>
+    <text x="50" y="280">💰 Cost: $0.12/req, GPU utilization=0% (non-AI service)</text>
+  </g>
+  
+  <!-- NOW SNAPSHOT (WITH DRIFT) -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="80" width="400" height="220" rx="16" fill="url(#driftGrad)" stroke="#c62828" stroke-width="3"/>
+    <text x="670" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#c62828">⚠️ NOW SNAPSHOT (DRIFT DETECTED)</text>
+    <text x="670" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#8a1a1a">Capturado no momento do alerta</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#8a1a1a">
+    <text x="490" y="160">📊 Topology Map: payment-api → db-primary → redis → mq</text>
+    <text x="490" y="180">📈 Metrics (now): latency_p99=580ms ⬆️ 383%, error_rate=2.3% ⬆️</text>
+    <text x="490" y="200">📈 Metrics: saturation=87% ⬆️, throughput=890 req/s ⬇️</text>
+    <text x="490" y="220">🔗 Dependencies: db max_connections=200 ⬆️ (CHANGE!), redis unchanged</text>
+    <text x="490" y="240">📦 Versions: payment-api v2.3.1 ⬆️ (CHANGE!), db 14.5, redis 7.2</text>
+    <text x="490" y="260">☸️ K8s: HPA scaled to 15/20, PDB OK</text>
+    <text x="490" y="280">💰 Cost: $0.18/req ⬆️ 50%, GPU utilization=0%</text>
+  </g>
+  
+  <!-- AGENT DRIFT ANALYSIS -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="320" width="840" height="250" rx="16" fill="url(#agentGrad)" stroke="#1565c0" stroke-width="3"/>
+    <text x="450" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1565c0">🤖 AGENT DRIFT ANALYSIS (Causal Inference)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#0d3a8a">
+    <text x="50" y="385">🔍 STEP 1 — Topology Diff: ZERO structural changes (same dependencies)</text>
+    <text x="50" y="408">🔍 STEP 2 — Change Log Query (since baseline): 3 CHANGES FOUND</text>
+    <text x="70" y="431">  • CHANGE-001: db config max_connections 100 → 200 (t-12min) ⭐ HIGH CORRELATION</text>
+    <text x="70" y="454">  • CHANGE-002: redis maxmemory-policy allkeys-lru → volatile-lru (t-45min) low correlation</text>
+    <text x="70" y="477">  • CHANGE-003: payment-api deploy v2.2.0 → v2.3.1 (t-8min) medium correlation</text>
+    <text x="50" y="500">🔍 STEP 3 — Focused Metrics Query (window=15m, services=changed):</text>
+    <text x="70" y="523">  • db connection pool: 95% utilized (was 35%) → EXHAUSTION CONFIRMED</text>
+    <text x="70" y="546">  • payment-api v2.3.1: new query pattern → 3x more db connections/request</text>
+    <text x="50" y="569">🎯 ROOT CAUSE: db max_connections ↑ + payment-api v2.3.1 query pattern → connection pool exhaustion → latency ↑</text>
+    <text x="50" y="592">🛠️ REMEDIATION: revert db config (immediate) + optimize v2.3.1 queries (next deploy) + scale read replicas</text>
+  </g>
+  
+  <!-- WEIGHT BREAKDOWN -->
+  <rect x="150" y="610" width="600" height="40" rx="8" fill="#fff8e1" stroke="#f57f17" stroke-width="2" filter="url(#shadow)"/>
+  <text x="450" y="635" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f57f17">⚖️ WEIGHT BREAKDOWN: Topology Map + Change Log = 75% | Metrics + Logs = 25% (Lab 2027 cost model)</text>
+</svg>

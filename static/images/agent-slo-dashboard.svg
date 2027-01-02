@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650">
+  <defs>
+    <linearGradient id="sloGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f3e5f5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e1bee7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="budgetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e8f5e9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c8e6c9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="alertGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fff3e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffe0b2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dangerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffebee;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffcdd2;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <rect width="900" height="650" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1a1a2e">SLOs para AI Agents: Error Budget = Autonomia Tokens</text>
+  <text x="450" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#555">"Trust is a measurement, not a vibe" — Sean Porter, Grafana Labs 2027</text>
+  
+  <!-- SLIs TABLE -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="70" width="420" height="280" rx="12" fill="url(#sloGrad)" stroke="#6a1b9a" stroke-width="2"/>
+    <text x="240" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#6a1b9a">📊 SLIs PARA AI AGENTS (Targets 2027)</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#4a107a">
+    <text x="50" y="130">┌─────────────────────┬───────────┬────────────────────┐</text>
+    <text x="50" y="148">│ SLI                 │ Target    │ Why                │</text>
+    <text x="50" y="166">├─────────────────────┼───────────┼────────────────────┤</text>
+    <text x="50" y="184">│ Precision           │ ≥ 95%     │ Ações erradas=inc  │</text>
+    <text x="50" y="202">│ Recall              │ ≥ 90%     │ Falhas não detect. │</text>
+    <text x="50" y="220">│ Abstention Rate     │ ≤ 5%*     │ Calibrada!         │</text>
+    <text x="50" y="238">│ Hallucination Rate  │ < 1%      │ Catastrófico em prod│</text>
+    <text x="50" y="256">│ Explainability      │ 100%      │ Auditoria + trust  │</text>
+    <text x="50" y="274">│ Rollback Success    │ ≥ 99%     │ Safety net         │</text>
+    <text x="50" y="292">│ Time-to-Mitigate    │ P95<5min  │ MTTR agent-driven  │</text>
+    <text x="50" y="310">│ Audit Completeness  │ 100%      │ Compliance         │</text>
+    <text x="50" y="328">└─────────────────────┴───────────┴────────────────────┘</text>
+    <text x="50" y="342">* Abstention calibrada: 90% confidence = acerta 90%</text>
+  </g>
+  
+  <!-- ERROR BUDGET FLOW -->
+  <g filter="url(#shadow)">
+    <rect x="470" y="70" width="400" height="280" rx="12" fill="url(#budgetGrad)" stroke="#2e7d32" stroke-width="2"/>
+    <text x="670" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#2e7d32">💰 ERROR BUDGET = AUTONOMY TOKENS</text>
+  </g>
+  
+  <g font-family="system-ui, sans-serif" font-size="11" fill="#1a5a1a">
+    <text x="490" y="130">Monthly Budget: 100 Autonomy Tokens</text>
+    <text x="490" y="155">┌────────────────────────────┬──────────┐</text>
+    <text x="490" y="173">│ Violation                  │ Cost     │</text>
+    <text x="490" y="191">├────────────────────────────┼──────────┤</text>
+    <text x="490" y="209">│ Precision < 95%            │ -10 tok  │</text>
+    <text x="490" y="227">│ Abstention não calibrada   │ -15 tok  │</text>
+    <text x="490" y="245">│ Hallucination detectada    │ -50 tok  │</text>
+    <text x="490" y="263">│ Rollback falhou            │ -20 tok  │</text>
+    <text x="490" y="281">│ Audit incompleto           │ -5 tok   │</text>
+    <text x="490" y="299">└────────────────────────────┴──────────┘</text>
+  </g>
+  
+  <!-- AUTONOMY LEVELS -->
+  <text x="450" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a2e">Níveis de Autonomia ↔ Error Budget (Google SRE Mapeado)</text>
+  
+  <g font-family="system-ui, sans-serif" font-size="11">
+    <!-- L0 -->
+    <rect x="30" y="385" width="160" height="120" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="2" filter="url(#shadow)"/>
+    <text x="110" y="410" text-anchor="middle" font-weight="700" fill="#455a64">L0: Human Only</text>
+    <text x="110" y="430" text-anchor="middle" font-size="10" fill="#3a4a54">Budget: N/A</text>
+    <text x="110" y="450" text-anchor="middle" font-size="10" fill="#3a4a54">Nenhuma auto</text>
+    <text x="110" y="470" text-anchor="middle" font-size="10" fill="#3a4a54">Revoked</text>
+    
+    <!-- L1 -->
+    <rect x="210" y="385" width="160" height="120" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2" filter="url(#shadow)"/>
+    <text x="290" y="410" text-anchor="middle" font-weight="700" fill="#c62828">L1: Suggest Only</text>
+    <text x="290" y="430" text-anchor="middle" font-size="10" fill="#5a1a1a">Budget: ≥50</text>
+    <text x="290" y="450" text-anchor="middle" font-size="10" fill="#5a1a1a">Sugestões apenas</text>
+    <text x="290" y="470" text-anchor="middle" font-size="10" fill="#5a1a5a">Human approves</text>
+    
+    <!-- L2 -->
+    <rect x="390" y="385" width="160" height="120" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2" filter="url(#shadow)"/>
+    <text x="470" y="410" text-anchor="middle" font-weight="700" fill="#ef6c00">L2: Low-Risk Auto</text>
+    <text x="470" y="430" text-anchor="middle" font-size="10" fill="#6a3a00">Budget: ≥60</text>
+    <text x="470" y="450" text-anchor="middle" font-size="10" fill="#6a3a00">Restart pod, scale HPA</text>
+    <text x="470" y="470" text-anchor="middle" font-size="10" fill="#6a3a00">Limits enforced</text>
+    
+    <!-- L3 -->
+    <rect x="570" y="385" width="160" height="120" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" filter="url(#shadow)"/>
+    <text x="650" y="410" text-anchor="middle" font-weight="700" fill="#1565c0">L3: Med + Rollback</text>
+    <text x="650" y="430" text-anchor="middle" font-size="10" fill="#0d3a8a">Budget: ≥75</text>
+    <text x="650" y="450" text-anchor="middle" font-size="10" fill="#0d3a8a">Config patch, drain</text>
+    <text x="650" y="470" text-anchor="middle" font-size="10" fill="#0d3a8a">External rollback</text>
+    
+    <!-- L4 -->
+    <rect x="750" y="385" width="140" height="120" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" filter="url(#shadow)"/>
+    <text x="820" y="410" text-anchor="middle" font-weight="700" fill="#2e7d32">L4: Full Auto</text>
+    <text x="820" y="430" text-anchor="middle" font-size="10" fill="#1a5a1a">Budget: ≥90</text>
+    <text x="820" y="450" text-anchor="middle" font-size="10" fill="#1a5a1a">All low/med</text>
+    <text x="820" y="470" text-anchor="middle" font-size="10" fill="#1a5a1a">Error budget gov</text>
+    
+    <!-- L5 -->
+    <rect x="30" y="520" width="860" height="100" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2" filter="url(#shadow)"/>
+    <text x="450" y="545" text-anchor="middle" font-weight="700" fill="#6a1b9a">L5: SELF-GOVERNING (Budget: 100 tokens) — Continuous Learning + Self-Calibration + Autonomous Policy Evolution</text>
+    <text x="450" y="570" text-anchor="middle" font-size="11" fill="#4a107a">Agent monitors own SLIs → self-calibrates abstention → proposes policy updates → human reviews monthly</text>
+    <text x="450" y="595" text-anchor="middle" font-size="11" fill="#4a107a">Requires: precision ≥99%, abstention calibrated ≤2%, hallucination 0%, explainability 100%</text>
+  </g>
+  
+  <!-- GRAFANA METRICS PIE -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="520" width="420" height="220" rx="12" fill="url(#alertGrad)" stroke="#ef6c00" stroke-width="2"/>
+    <text x="240" y="550" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ef6c00">📈 GRAFANA 2027: O Que Monitoram em LLM Features</text>
+  </g>
+  
+  <!-- Simple pie chart representation -->
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#6a3a00">
+    <circle cx="240" cy="630" r="80" fill="none" stroke="#ef6c00" stroke-width="2"/>
+    <!-- Slices as text for simplicity -->
+    <text x="50" y="580">🔵 Output Quality: 63%</text>
+    <text x="50" y="600">🟢 Tracing: 53%</text>
+    <text x="50" y="620">🟠 Hallucination Rate: 42%</text>
+    <text x="50" y="640">🔴 Latency: 38%</text>
+    <text x="50" y="660">🟣 Cost/Token: 31%</text>
+    <text x="50" y="680">🟤 Abstention Rate: 28%</text>
+    <text x="50" y="700">⚫ Explainability: 25%</text>
+    <text x="240" y="725" text-anchor="middle" font-weight="700" fill="#ef6c00">Insight: Quality + Tracing + Hallucination = Top 3 (não apenas latency/cost)</text>
+  </g>
+</svg>
